@@ -10,7 +10,7 @@ this.data = [[0,"四技","人工智慧應用工程學士學位學程","AI一1","
 this.state.K = Math.max(0, this.data.findIndex((c) => c[0] === 0 && c[3] === '資工四1'));
 this.stamps = [0, 0, 7.5, 14, 18, 22, 26, 30, 34, 38, 47, 51, 58, 65, 72, 76, 79.5];
 this.h = {
-start: () => this.go(2), next: () => { if (this.reveal()) return; const p = this.state.page; if (p === 15 && !this.state.open) { this.openL(); return; } if ([3, 10, 16].includes(p)) return; this.go(p + 1); }, openL: () => this.openL(), swap: () => this.setState({ shared: false, keep: (this.state.keep || 1) % 4 + 1 }), own: () => this.mine(), oldNext: () => this.state.page === 1 ? this.skip() : this.go(this.state.page + 1), back: () => this.state.page === 1 ? this.skip() : this.go(this.state.page - 1),
+start: () => this.go(2), next: () => { if (this.reveal()) return; const p = this.state.page; if (p === 15 && !this.state.open) { this.openL(); return; } if ([3, 10, 16].includes(p)) return; this.go(p + 1); }, openL: () => this.openL(), swap: () => this.setState({ shared: false, keep: (this.state.keep || 1) % (this.cnt || 5) + 1 }), own: () => this.mine(), oldNext: () => this.state.page === 1 ? this.skip() : this.go(this.state.page + 1), back: () => this.state.page === 1 ? this.skip() : this.go(this.state.page - 1),
 school: () => { if (performance.now() - (this.at || 0) < 600) return; this.seen = {}; this.setState({ all: true, up: 0, keep: 0, open: 0 }); this.go(9); }, replay: () => { if (performance.now() - (this.shown || 0) < 1200) return; this.fresh = 1; this.seen = {}; this.setState({ guess: 0, shared: false, up: 0, keep: 0, open: 0 }); this.go(1); },
 g1: () => this.answer(1), g2: () => this.answer(2), g3: () => this.answer(3),
 pickN: (e) => this.choose(0, e.target.value), pickS: (e) => this.choose(1, e.target.value), pickD: (e) => this.choose(2, e.target.value), pickK: (e) => this.choose(3, e.target.value),
@@ -321,7 +321,7 @@ else if (!this.touch()) { const a = document.createElement('a'); a.href = URL.cr
 return;
 }
 const v = this.renderVals(), k = this.state.keep || 1, box = this.root.querySelector('[data-wx]'), pic = box && [...box.querySelectorAll('svg')].find((e) => getComputedStyle(e).display !== 'none');
-const info = { lines: v['s' + k].split('\n'), by: v.byV === 'none' ? [] : ['NUTC Nexus（AI）'], name: v.cls, wx: box && getComputedStyle(box).display !== 'none' ? v.wxT : '', icon: pic ? pic.outerHTML : '', url: (location.host + location.pathname).replace(/(index\.html)?$/, '').replace(/\/$/, ''), video: this.vid('card') };
+const info = { lines: v['s' + k].split('\n'), name: v.cls, wx: box && getComputedStyle(box).display !== 'none' ? v.wxT : '', icon: pic ? pic.outerHTML : '', url: (location.host + location.pathname).replace(/(index\.html)?$/, '').replace(/\/$/, ''), video: this.vid('card') };
 this.file = null; this.setState({ shared: 'm', pct: 0 });
 const gone = () => this.state.shared !== 'm' || this.state.page !== 16;
 window.rewindCard(info, (pct) => { if (!gone()) this.setState({ pct }); }, gone).then((f) => { if (f && !gone()) { this.file = f; this.setState({ shared: 'r' }); } else if (this.state.shared === 'm') this.setState({ shared: false }); }, (e) => { console.warn(e); this.setState({ shared: 'x' }); });
@@ -345,7 +345,7 @@ if (n === 2 && !still && !this.calm()) this.later(7500);
 this.shown = still ? performance.now() : 0;
 this.card(n === 16);
 this.quick = 0; this.earth(n === 12); this.music();
-if (n === 16 && !this.state.keep) this.setState({ keep: 1 + Math.floor(Math.random() * 4) });
+if (n === 16 && !this.state.keep) this.setState({ keep: 1 + Math.floor(Math.random() * (this.cnt || 5)) });
 if (n >= 9) dayNow();
 const day = this.vid('day');
 if (day) { if (n >= 15 && !this.calm()) this.play(day); else day.pause(); }
@@ -455,15 +455,16 @@ const u = s.up, c = this.data[s.K], eve = c[0] === 1 && !c[19] && c[1] === '四�
 const pick = (a) => a[(s.K * 7 + this.seed) % a.length], max = Math.max(...c[12].filter((x, i) => i % 2 === 0)), gap = Math.max(...c[12].map((x, i) => i % 2 && c[12][i - 1] >= 3 ? x : 0)), at = c[12].indexOf(max) / 2;
 const num = ['', '一', '兩', '三', '四', '五', '六', '七', '八', '九'];
 const best = c[12].findIndex((x, i) => i % 2 === 0 && x === max) / 2, kd = this.kind(max, c[12][best * 2 + 1]);
-const lines = s.all ? ['教室的燈，\n有人先幫你\n打開了。', '有人幫後面的人，\n多按了\n一下電梯。', '機車停好，\n隔壁那台\n也剛熄火。'] : [c[19] ? '平日叫同事的人，\n週末叫同學。' : eve ? '白天叫同事的人，\n晚上叫同學。' : '你們的群組，\n還有人\n突然傳貼圖。', '有些話，\n只有隔壁那個人\n聽得懂。', '這班的人，\n連安靜\n都坐在一起。'];
 const qz = this.quiz();
 const duo = (l) => l.map((x, i) => (l.length > 1 && i % 2 === 0 ? '\n' : '') + x).join('、').replace(/、\n/g, '、\n');
 const gd = (c[3].match(/[一二三四五]/g) || []).pop(), grad = !s.all && ((c[1] === '五專' && gd === '五') || (c[1] === '二專' && gd === '二') || (c[1] === '二技' && gd === (c[0] ? '二' : '四')) || (c[1] === '四技' && gd === '四') || (c[1] === '二技' && gd === '四')), left = Math.ceil((new Date(c[0] ? '2027-06-12T00:00:00+08:00' : '2027-06-11T00:00:00+08:00').getTime() - Date.now()) / 864e5), soon = grad && left > 0;
+const seat = '謝謝幫我\n占位子的\n那個人。', next = '下學期，\n還要坐\n你旁邊。', door = '教室關燈了，\n我們還在\n門口聊天。', photo = '今年的合照，\n記得\n傳給我。', pen = '跟你借的筆，\n還在\n我這裡。', home = '到家了，\n記得\n說一聲。', work = '下班以後，\n還好\n有你們。', hold = '畢業以後，\n誰幫我\n占位子？', call = '畢業以後，\n換你\n先約我。', off = '別人放假，\n我們\n在上課。', name = '開學那天，\n我還不知道\n你的名字。', lift = '謝謝幫我\n按住電梯\n的那個人。';
+const lines = s.all ? [lift, pen, seat, door] : grad ? (c[19] ? [hold, call, off, photo] : eve ? [hold, call, work, home] : [hold, call, door, photo, pen]) : c[19] ? [off, seat, next, photo, pen] : eve ? [c[18] ? name : next, work, home, seat, pen] : c[18] ? [name, next, seat, door, pen] : [seat, next, door, photo, pen];
 const days = Math.max(1, Math.floor((Date.now() - new Date((s.all ? '2026-09-07' : c[17]) + 'T00:00:00+08:00').getTime()) / 864e5) + 1);
 const two = !s.all && this.lets.includes(c[0] + c[1] + c[3]);
 const unit = c[1] === '五專' || c[1] === '二專' ? '科' : '系', tn = c[10], few = c[5] < 200 && !c[18];
-lines.push('明年，\n也會有人\n打開那盞燈。'); out.byV = (s.keep || 1) === 4 ? 'none' : 'block'; // the fourth line is the site's own, not Nexus's
-for (let i = 1; i <= 4; i++) { out['s' + i] = lines[i - 1]; out['o' + i] = (s.keep || 1) === i ? 1 : 0; }
+lines.push('明年，\n也會有人\n打開那盞燈。'); this.cnt = lines.length;
+for (let i = 1; i <= 6; i++) { out['s' + i] = lines[i - 1] || ''; out['o' + i] = (s.keep || 1) === i ? 1 : 0; }
 return Object.assign(out, this.h, {
 evP: s.open ? 'none' : 'auto',
 gqF: qz.lamp ? '37px' : '42px', chV: qz.lamp ? 'none' : 'block', lmV: qz.lamp ? 'block' : 'none',

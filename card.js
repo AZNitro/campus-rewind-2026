@@ -1,6 +1,6 @@
-// Turns the last page's card into an 8 second 1080 x 1920 film, on the reader's own phone. Nothing is uploaded.
+// Turns the last page's card into an 12 second 1080 x 1920 film, on the reader's own phone. Nothing is uploaded.
 (() => {
-const W = 1080, H = 1920, FPS = 30, N = 240, K = 1080 / 334;
+const W = 1080, H = 1920, FPS = 30, N = 360, K = 1080 / 334;
 const SERIF = "'Noto Serif TC', serif", HAND = 'RewindHand, serif';
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 const part = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
@@ -46,7 +46,7 @@ g.beginPath(); g.rect(x - 20, y - 160, w * q, 230); g.clip();
 g.lineWidth = 2.2; g.fillText(l, x, y); g.strokeText(l, x, y); g.restore();
 });
 const B = '700 $ ' + SERIF, f = ease(part(t, 4.7, 5.4)), e = ease(part(t, 5.2, 5.9));
-const by = info.by.concat('2026 Campus Rewind'); by.forEach((l, i) => text(l, 84, 1238 + i * 66, 44, B, f));
+text('2026 Campus Rewind', 84, 1250, 44, B, f);
 g.globalAlpha = .45 * e; g.fillRect(84, 1448, 912, 3); g.globalAlpha = 1;
 let size = 48; g.font = B.replace('$', size + 'px'); const need = g.measureText(info.name).width + (info.wx ? g.measureText(info.wx).width + 150 : 0); if (need > 912) size = Math.floor(size * 912 / need);
 text(info.name, 84, 1532, size, B, e);
@@ -60,10 +60,10 @@ const H264 = ['avc1.640028', 'avc1.4d0028', 'avc1.640032', 'avc1.42002a', 'avc1.
 async function film(info, tell, gone, codecs = H264, kind = 'avc') {
 const p = await painter(info); let cfg = null;
 if (window.VideoEncoder) for (const codec of codecs) {
-const t = { codec, width: W, height: H, bitrate: 7e6, framerate: FPS, ...(kind === 'avc' ? { avc: { format: 'avc' } } : {}) };
+const t = { codec, width: W, height: H, bitrate: 5e6, framerate: FPS, ...(kind === 'avc' ? { avc: { format: 'avc' } } : {}) };
 try { if ((await VideoEncoder.isConfigSupported(t)).supported) { cfg = t; break; } } catch (e) {}
 }
-if (!cfg) { p.draw(8); const b = await new Promise((r) => p.c.toBlob(r, 'image/png')); return new File([b], 'campus-rewind-2026.png', { type: 'image/png' }); }
+if (!cfg) { p.draw(12); const b = await new Promise((r) => p.c.toBlob(r, 'image/png')); return new File([b], 'campus-rewind-2026.png', { type: 'image/png' }); }
 const { Muxer, ArrayBufferTarget } = await import(new URL('assets/mp4-muxer.js', document.baseURI).href);
 const target = new ArrayBufferTarget(), mux = new Muxer({ target, video: { codec: kind, width: W, height: H, frameRate: FPS }, fastStart: 'in-memory' });
 let bad = null;

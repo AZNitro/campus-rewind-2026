@@ -28,7 +28,7 @@ python3 -m http.server 8000
 | `index.html` | 16 頁的內容 |
 | `style.css` | 樣式和動畫 |
 | `app.js` | 程式和 378 班的統計（只到班級，沒有個人資料） |
-| `card.js` | 在手機上把最後的卡片做成 8 秒的 IG 限動影片，不會上傳 |
+| `card.js` | 在手機上把最後的卡片做成 12 秒的 IG 限動影片，不會上傳 |
 | `assets/` | 影片、字體、圖片 |
 
 ## 背景音樂
@@ -44,6 +44,6 @@ python3 -m http.server 8000
 - 影片打包：mp4-muxer（MIT，© 2023 Vanilagy）
 - 地圖：Natural Earth（公有領域）
 - 校名書法：國立臺中科技大學，經學校同意使用，請勿另作他用
-- 卡片句子：NUTC Nexus（AI），經人工修改；其他句子與程式：Claude（AI）協助
+- 第 5、7 頁部分句子：NUTC Nexus（AI），經人工修改；其他句子與程式：Claude（AI）協助
 
 意見：nutcnexus@ad1.nutc.edu.tw
