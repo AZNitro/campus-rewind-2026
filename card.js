@@ -38,12 +38,13 @@ g.setLineDash([]); g.restore();
 
 g.fillStyle = g.strokeStyle = '#FFFFFF'; g.textBaseline = 'alphabetic';
 // the sentence is written one line at a time
+const one = info.lines.length === 1, size1 = one ? 284 : 132;
 info.lines.forEach((l, i) => {
-const a = 2 + i * .85, q = part(t, a, a + .8); if (q <= 0) return;
-g.save(); g.font = '132px ' + HAND; g.textAlign = 'left';
-const w = g.measureText(l).width + 40, x = 84, y = 760 + i * 186;
-g.beginPath(); g.rect(x - 20, y - 160, w * q, 230); g.clip();
-g.lineWidth = 2.2; g.fillText(l, x, y); g.strokeText(l, x, y); g.restore();
+const a = 2 + i * .85, q = part(t, a, a + (one ? 1.6 : .8)); if (q <= 0) return;
+g.save(); g.font = size1 + 'px ' + HAND; g.textAlign = 'left';
+const w = g.measureText(l).width + 40, x = 84, y = one ? 1020 : 760 + i * 186;
+g.beginPath(); g.rect(x - 20, y - size1 * 1.2, w * q, size1 * 1.75); g.clip();
+g.lineWidth = one ? 3.4 : 2.2; g.fillText(l, x, y); g.strokeText(l, x, y); g.restore();
 });
 const B = '700 $ ' + SERIF, f = ease(part(t, 4.7, 5.4)), e = ease(part(t, 5.2, 5.9));
 info.by.concat('2026 Campus Rewind').forEach((l, i) => text(l, 84, 1250 + i * 64, 44, B, f));
