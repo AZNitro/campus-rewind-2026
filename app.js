@@ -10,12 +10,12 @@ this.data = [[0,"四技","人工智慧應用工程學士學位學程","AI一1","
 this.state.K = Math.max(0, this.data.findIndex((c) => c[0] === 0 && c[3] === '資工四1'));
 this.stamps = [0, 0, 7.5, 14, 18, 22, 26, 30, 34, 38, 47, 51, 58, 65, 72, 76, 79.5];
 this.h = {
-start: () => this.go(2), next: () => { if (this.reveal()) return; const p = this.state.page; if (p === 15 && !this.state.open) { this.openL(); return; } if ([3, 10, 16].includes(p)) return; this.go(p + 1); }, openL: () => this.openL(), swap: () => this.setState({ keep: (this.state.keep || 1) % 3 + 1 }), own: () => this.mine(), oldNext: () => this.state.page === 1 ? this.skip() : this.go(this.state.page + 1), back: () => this.state.page === 1 ? this.skip() : this.go(this.state.page - 1),
+start: () => this.go(2), next: () => { if (this.reveal()) return; const p = this.state.page; if (p === 15 && !this.state.open) { this.openL(); return; } if ([3, 10, 16].includes(p)) return; this.go(p + 1); }, openL: () => this.openL(), swap: () => this.setState({ shared: false, keep: (this.state.keep || 1) % 4 + 1 }), own: () => this.mine(), oldNext: () => this.state.page === 1 ? this.skip() : this.go(this.state.page + 1), back: () => this.state.page === 1 ? this.skip() : this.go(this.state.page - 1),
 school: () => { if (performance.now() - (this.at || 0) < 600) return; this.seen = {}; this.setState({ all: true, up: 0, keep: 0, open: 0 }); this.go(9); }, replay: () => { if (performance.now() - (this.shown || 0) < 1200) return; this.fresh = 1; this.seen = {}; this.setState({ guess: 0, shared: false, up: 0, keep: 0, open: 0 }); this.go(1); },
 g1: () => this.answer(1), g2: () => this.answer(2), g3: () => this.answer(3),
 pickN: (e) => this.choose(0, e.target.value), pickS: (e) => this.choose(1, e.target.value), pickD: (e) => this.choose(2, e.target.value), pickK: (e) => this.choose(3, e.target.value),
 e1: () => this.up(1), e2: () => this.up(2), e3: () => this.up(3),
-doShare: () => { const url = location.origin + location.pathname, d = { title: '2026 校園回顧', text: '台中科大 2026 校園回顧，看看你們班的這一年', url }; if (navigator.share) navigator.share(d).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => this.setState({ shared: true }), () => this.setState({ shared: 2 })); },
+doShare: () => this.shareCard(),
 rootRef: (el) => { if (el) this.root = el; },
 calRef: (el) => { this.cal = el; }, inkRef: (el) => { this.ink = el; }
 };
@@ -290,7 +290,7 @@ if (w !== shown) { shown = w; hi.forEach((e2, j) => { e2.style.opacity = j === w
 draw(t0);
 }
 music() {
-const list = [];
+const list = ["assets/music-1.mp4", "assets/music-2.mp4"];
 if (!list.length) return;
 const want = this.state.mus && this.state.page > 1 && !document.hidden ? (this.state.page < 9 ? 0 : 1) : -1;
 if (want < 0 && !this.au) return;
@@ -310,6 +310,22 @@ if (on) { const p = o.a.play(); if (p) p.catch(() => {}); } else o.w = setTimeou
 });
 }
 flip() { const mus = this.state.mus ? 0 : 1; try { localStorage.setItem('rewind-music', mus ? 'on' : 'off'); } catch (e) {} this.shown = performance.now(); this.setState({ mus }); this.music(); }
+touch() { return matchMedia('(pointer: coarse)').matches; }
+canSend() { try { return this.touch() && !!navigator.canShare && navigator.canShare({ files: [this.file] }); } catch (e) { return false; } }
+shareCard() {
+const s = this.state.shared;
+if (s === 'm') return;
+if (this.file && (s === 'r' || s === 'd')) {
+if (this.canSend()) navigator.share({ files: [this.file] }).catch(() => {});
+else if (!this.touch()) { const a = document.createElement('a'); a.href = URL.createObjectURL(this.file); a.download = this.file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); this.setState({ shared: 'd' }); }
+return;
+}
+const v = this.renderVals(), k = this.state.keep || 1, box = this.root.querySelector('[data-wx]'), pic = box && [...box.querySelectorAll('svg')].find((e) => getComputedStyle(e).display !== 'none');
+const info = { lines: v['s' + k].split('\n'), by: v.byV === 'none' ? [] : ['NUTC Nexus（AI）'], name: v.cls, wx: box && getComputedStyle(box).display !== 'none' ? v.wxT : '', icon: pic ? pic.outerHTML : '', url: (location.host + location.pathname).replace(/(index\.html)?$/, '').replace(/\/$/, ''), video: this.vid('card') };
+this.file = null; this.setState({ shared: 'm', pct: 0 });
+const gone = () => this.state.shared !== 'm' || this.state.page !== 16;
+window.rewindCard(info, (pct) => { if (!gone()) this.setState({ pct }); }, gone).then((f) => { if (f && !gone()) { this.file = f; this.setState({ shared: 'r' }); } else if (this.state.shared === 'm') this.setState({ shared: false }); }, (e) => { console.warn(e); this.setState({ shared: 'x' }); });
+}
 go(n) {
 n = Math.max(1, Math.min(16, n));
 const from = this.state.page, c = this.data[this.state.K];
@@ -329,7 +345,8 @@ if (n === 2 && !still && !this.calm()) this.later(7500);
 this.shown = still ? performance.now() : 0;
 this.card(n === 16);
 this.quick = 0; this.earth(n === 12); this.music();
-if (n === 16 && !this.state.keep) this.setState({ keep: 1 + Math.floor(Math.random() * 3) });
+if (n === 16 && !this.state.keep) this.setState({ keep: 1 + Math.floor(Math.random() * 4) });
+if (n >= 9) dayNow();
 const day = this.vid('day');
 if (day) { if (n >= 15 && !this.calm()) this.play(day); else day.pause(); }
 }
@@ -445,7 +462,8 @@ const gd = (c[3].match(/[一二三四五]/g) || []).pop(), grad = !s.all && ((c[
 const days = Math.max(1, Math.floor((Date.now() - new Date((s.all ? '2026-09-07' : c[17]) + 'T00:00:00+08:00').getTime()) / 864e5) + 1);
 const two = !s.all && this.lets.includes(c[0] + c[1] + c[3]);
 const unit = c[1] === '五專' || c[1] === '二專' ? '科' : '系', tn = c[10], few = c[5] < 200 && !c[18];
-for (let i = 1; i <= 3; i++) { out['s' + i] = lines[i - 1]; out['o' + i] = (s.keep || 1) === i ? 1 : 0; }
+lines.push('明年，\n也會有人\n打開那盞燈。'); out.byV = (s.keep || 1) === 4 ? 'none' : 'block'; // the fourth line is the site's own, not Nexus's
+for (let i = 1; i <= 4; i++) { out['s' + i] = lines[i - 1]; out['o' + i] = (s.keep || 1) === i ? 1 : 0; }
 return Object.assign(out, this.h, {
 evP: s.open ? 'none' : 'auto',
 gqF: qz.lamp ? '37px' : '42px', chV: qz.lamp ? 'none' : 'block', lmV: qz.lamp ? 'block' : 'none',
@@ -472,11 +490,8 @@ cls: s.all ? '台中科大' : c[4], wxV: s.all ? 'none' : 'flex', wR: max >= 5 ?
 wxT: max <= 2 ? '整週好天氣' : max < 5 ? '這週，多雲' : (c[4].length > 9 ? '週' : '星期') + '一二三四五六日'[best] + '，' + (kd[0] === 'clear' ? '陣雨' : kd[1]),
 evC: 'ev' + (s.open ? ' op' : '') + ' l2', evT: s.open ? '點一下，繼續' : '點一下，拆開它', lz: '25px', lm: '6px', ls: '20px', noteT: two ? '你不需要很厲害\n才能開始，\n但你需要開始\n才能很厲害。' : '這些數字，\n是我們一堂一堂\n數出來的。\n謝謝你看到這裡。', noteS: two ? '陳宇威 老師' : 'NUTC Nexus 開發團隊',
 e2V: 'block', e2O: s.open ? 1 : 0, e2T: s.open ? 'opacity 1.1s ease 2s' : 'none',
-musV: 0 && p === 1 ? 'flex' : 'none', musF: () => this.flip(), musT: s.mus ? '音樂：開' : '音樂：關', musX: s.mus ? 'none' : 'block', musY: s.mus ? 'block' : 'none',
-fbC: 'cr' + (s.fb ? ' in' : ''), fbO: () => { this.shown = performance.now(); this.setState({ fb: 1 }); }, fbX: () => this.setState({ fb: 0 }),
-fbT: s.fb === 2 ? '已複製，貼到信裡寄給 nutcnexus@ad1.nutc.edu.tw 就可以了。' : s.fb === 3 ? '先寫幾個字再寄。' : s.fb === 4 ? '信箱沒有打開？按「複製文字」，自己寄到 nutcnexus@ad1.nutc.edu.tw。' : '會用你的信箱寄到 nutcnexus@ad1.nutc.edu.tw，我們會看到你的信箱地址。',
-fbS: () => { const t = this.note(); if (!t) return this.setState({ fb: 3 }); const a = document.createElement('a'); a.href = 'mailto:nutcnexus@ad1.nutc.edu.tw?subject=' + encodeURIComponent('Campus Rewind 2026 意見') + '&body=' + encodeURIComponent(t); a.target = '_top'; document.body.appendChild(a); a.click(); a.remove(); this.setState({ fb: 4 }); },
-fbY: () => { const t = this.note(), e = this.root.querySelector('[data-fb]'); if (!t) return this.setState({ fb: 3 }); const old = () => { e.focus(); e.select(); return document.execCommand('copy'); }, ok = () => this.setState({ fb: 2 }); if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, () => { if (old()) ok(); }); else if (old()) ok(); },
+musV: 1 && p === 1 ? 'flex' : 'none', musF: () => this.flip(), musT: s.mus ? '音樂：開' : '音樂：關', musX: s.mus ? 'none' : 'block', musY: s.mus ? 'block' : 'none',
+fbL: s.fb ? '信箱已複製' : '寫意見給我們', fbO: () => { const m = 'nutcnexus@ad1.nutc.edu.tw', a = document.createElement('a'); if (navigator.clipboard) navigator.clipboard.writeText(m).then(() => this.setState({ fb: 1 }), () => {}); a.href = 'mailto:' + m + '?subject=' + encodeURIComponent('Campus Rewind 2026 意見'); a.target = '_top'; document.body.appendChild(a); a.click(); a.remove(); },
 crC: 'cr' + (s.cr ? ' in' : ''), crO: () => { this.shown = performance.now(); this.setState({ cr: 1 }); }, crX: () => this.setState({ cr: 0 }),
 hdT: p === 15 ? '示意內容' : '測試版',
 yes: true,
@@ -491,7 +506,7 @@ deep: [0, .22, .34, .3, .12, .1, .06, .1, .12, 0, .06, .06, .34, .44, .26, .4, 0
 tapV: 'auto',
 backV: 'auto',
 hint: p === 4 ? 1 : 0, hintT: p === 4 ? 'opacity .6s ease 3.4s' : 'none',
-share: s.shared ? s.shared === 2 ? '複製網址列，貼給同學吧' : '網址已複製，貼給同學吧' : '分享給同學'
+share: s.shared === 'm' ? '製作中 ' + (s.pct || 0) + '%' : s.shared === 'r' ? (this.canSend() ? '做好了，分享到 IG' : this.touch() ? '請改用 Safari 或 Chrome 打開' : '做好了，下載影片') : s.shared === 'd' ? '已下載，傳到手機就能放 IG' : s.shared === 'x' ? '沒做成，再按一次試試' : '分享到 IG 限動'
 });
 }
 }
@@ -502,12 +517,15 @@ function render(){const v=I.renderVals();B.forEach(([e,n,t])=>{const m=t.match(/
 
 // H.264 plays everywhere, WebM is the spare
 const mp4 = document.createElement('video').canPlayType('video/mp4; codecs="avc1.640020"') !== '';
-document.querySelectorAll('video[data-src]').forEach((v) => { v.muted = true; v.src = 'assets/' + v.dataset.src + (mp4 ? '.mp4' : '.webm'); });
+document.querySelectorAll('video[data-src]').forEach((v) => { v.muted = true; v.dataset.f = 'assets/' + v.dataset.src + (mp4 ? '.mp4' : '.webm'); if (v.dataset.src !== 'day') v.src = v.dataset.f; });
+const dayNow = () => { const v = document.querySelector('video[data-src="day"]'); if (!v.src) v.src = v.dataset.f; };
 const stage = document.getElementById('stage'), root = stage.firstElementChild;
 function fit() {
-const w = window.innerWidth, h = window.innerHeight, s = Math.min(w / 390, h / 844), x = (w / s - 390) / 2, y = (h / s - 844) / 2;
+const w = window.innerWidth, h = window.innerHeight, s = Math.min(w / 390, h / 844), box = w / h > 0.64; // tablets and computers: the phone page with black at the sides
+const x = (w / s - 390) / 2, y = (h / s - 844) / 2;
+stage.classList.toggle('box', box);
 root.style.transformOrigin = '0 0'; root.style.transform = 'translate(' + x * s + 'px,' + y * s + 'px) scale(' + s + ')';
-stage.style.setProperty('--x', -x - 1 + 'px'); stage.style.setProperty('--y', -y - 1 + 'px');
+stage.style.setProperty('--x', box ? '0px' : -x - 1 + 'px'); stage.style.setProperty('--y', box ? '0px' : -y - 1 + 'px');
 }
 let typing = false;
 window.addEventListener('resize', () => { if (!typing) fit(); });

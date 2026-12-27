@@ -28,17 +28,20 @@ python3 -m http.server 8000
 | `index.html` | 16 頁的內容 |
 | `style.css` | 樣式和動畫 |
 | `app.js` | 程式和 378 班的統計（只到班級，沒有個人資料） |
+| `card.js` | 在手機上把最後的卡片做成 8 秒的 IG 限動影片，不會上傳 |
 | `assets/` | 影片、字體、圖片 |
 
 ## 背景音樂
 
-目前沒有音樂檔，所以開關不會出現。程式支援兩首（第 1–8 頁、第 9–16 頁各一首，音量 50%），拿到授權和檔案後再重新產生網站。
+第 1–8 頁和第 9–16 頁各一首，音量 50%，第 1 頁可以關掉。兩首已調成一樣響，並和本站畫面合成影片檔（`music-1.mp4`、`music-2.mp4`）。
 
 ## 素材與授權
 
 - 夜晚天空：Pexels 影片 5149320（Pexels License）
 - 白天天空：Mixkit 影片 51102（Mixkit License）
+- 音樂：Aakash Gandhi〈Heavenly〉〈Borderless〉（YouTube 音樂庫授權，只能隨本站使用，請勿單獨取出或散布）
 - 字體：Noto Serif TC、辰宇落雁體（SIL OFL 1.1）
+- 影片打包：mp4-muxer（MIT，© 2023 Vanilagy）
 - 地圖：Natural Earth（公有領域）
 - 校名書法：國立臺中科技大學，經學校同意使用，請勿另作他用
 - 卡片句子：NUTC Nexus（AI），經人工修改；其他句子與程式：Claude（AI）協助

@@ -114,4 +114,4 @@ button:focus-visible,select:focus-visible{outline:3px solid #FFD9A0;outline-offs
 @keyframes lo2{0%{opacity:0}3%,46%{opacity:1}47.5%,100%{opacity:0}}
 @keyframes lo3{0%{opacity:0}3%,92%{opacity:1}94%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.w{display:none}}
-html,body{height:100%;background:#2B1B4E;overflow:hidden;overscroll-behavior:none}#stage{position:fixed;inset:0;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.sky{left:var(--x);right:var(--x);top:var(--y);bottom:var(--y)}.cr{box-shadow:0 0 0 1200px #2B1B4E}button{font-family:inherit}
+html,body{height:100%;background:#2B1B4E;overflow:hidden;overscroll-behavior:none}#stage{position:fixed;inset:0;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#stage.box{background:#000}#stage.box>div{overflow:hidden}.sky{left:var(--x);right:var(--x);top:var(--y);bottom:var(--y)}.cr{box-shadow:0 0 0 1200px #2B1B4E}button{font-family:inherit}
