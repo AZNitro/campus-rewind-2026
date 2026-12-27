@@ -244,7 +244,7 @@ dim(u) { if (this.root) this.root.querySelectorAll('[data-late]').forEach((e) =>
 earth(on) {
 const c = this.root && this.root.querySelector('[data-earth]');
 cancelAnimationFrame(this.gr);
-if (!c || !c.getContext) return;
+if (!on || !c || !c.getContext) return;
 const g = c.getContext('2d'), K = Math.PI / 180, R = 236, X = 300, Y = 330, calm = this.calm();
 const vec = (lo, la) => [Math.cos(la * K) * Math.cos(lo * K), Math.cos(la * K) * Math.sin(lo * K), Math.sin(la * K)];
 if (!this.land) {
@@ -256,6 +256,8 @@ const S = [["早安", [[121, 24]]], ["Selamat pagi", [[111, -4], [102, 4]]], ["C
 S.forEach((s, i) => s[1].forEach((p) => { L.push({ v: vec(p[0], p[1]), i, home: i === 0, x: 129 + 342 * hash(L.length * 2.3 + 1), y: -150 + 420 * hash(L.length * 5.7 + 4) }); }));
 const hi = Array.from(this.root.querySelectorAll('[data-hi]')), GAP = 1.75, t0 = performance.now(), ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
 hi.forEach((e2) => { e2.style.right = 'auto'; const w2 = e2.offsetWidth; e2.style.right = '0'; if (w2 > 346) e2.style.fontSize = Math.floor(parseFloat(getComputedStyle(e2).fontSize) * 346 / w2) + 'px'; });
+// arriving: nothing left over from last time may fade out over the new page
+hi.forEach((e2) => { e2.style.transition = 'none'; e2.style.opacity = '0'; });
 let shown = -2, last = 0;
 const view = (i) => { const p = S[i][1]; return [p.reduce((a, q) => a + q[0], 0) / p.length, Math.max(-58, Math.min(26, p.reduce((a, q) => a + q[1], 0) / p.length - 30))]; };
 const draw = (now) => {
@@ -288,6 +290,8 @@ const w = u > 0 || !on ? (f > 0.35 || !k ? i : (k - 1) % S.length) : -1;
 if (w !== shown) { shown = w; hi.forEach((e2, j) => { e2.style.opacity = j === w ? '1' : '0'; e2.style.transform = j === w ? 'none' : 'translateY(' + (j === (w + hi.length - 1) % hi.length ? -12 : 12) + 'px)'; }); }
 };
 draw(t0);
+if (hi[0]) void hi[0].offsetWidth;
+hi.forEach((e2) => { e2.style.transition = 'opacity .35s ease, transform .45s ease'; });
 }
 music() {
 const list = ["assets/music-1.mp4?v=f4930b94", "assets/music-2.mp4?v=8f2ac569"];
