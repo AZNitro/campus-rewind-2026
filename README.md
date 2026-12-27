@@ -1,0 +1,46 @@
+# 2026 校園回顧（Campus Rewind）
+
+國立臺中科技大學的年度回顧網頁。選自己的班級，看這一年上了幾小時的課、最常待的教室。
+
+純靜態網頁，不用安裝、不用後端，不收集任何資料。
+
+## 在自己電腦上看
+
+```bash
+python3 -m http.server 8000
+```
+
+打開 http://localhost:8000
+
+## 放上 GitHub Pages
+
+1. 把這個資料夾的內容推到公開 repo 的 `main`。
+2. Settings → Pages → Source 選 `Deploy from a branch`，選 `main` 和 `/ (root)`。
+3. 網址會是 `https://帳號.github.io/repo名稱/`。
+4. 換網址時，`index.html` 裡的 `og:image` 要一起改成新的完整網址，分享時才會出現預覽圖。
+
+自訂網域：先在 Settings → Pages 填 Custom domain，再請學校把網域的 CNAME 指到 `帳號.github.io`。
+
+## 檔案
+
+| 檔案 | 內容 |
+|---|---|
+| `index.html` | 16 頁的內容 |
+| `style.css` | 樣式和動畫 |
+| `app.js` | 程式和 378 班的統計（只到班級，沒有個人資料） |
+| `assets/` | 影片、字體、圖片 |
+
+## 背景音樂
+
+目前沒有音樂檔，所以開關不會出現。程式支援兩首（第 1–8 頁、第 9–16 頁各一首，音量 50%），拿到授權和檔案後再重新產生網站。
+
+## 素材與授權
+
+- 夜晚天空：Pexels 影片 5149320（Pexels License）
+- 白天天空：Mixkit 影片 51102（Mixkit License）
+- 字體：Noto Serif TC、辰宇落雁體（SIL OFL 1.1）
+- 地圖：Natural Earth（公有領域）
+- 校名書法：國立臺中科技大學，經學校同意使用，請勿另作他用
+- 卡片句子：NUTC Nexus（AI），經人工修改；其他句子與程式：Claude（AI）協助
+
+意見：nutcnexus@ad1.nutc.edu.tw

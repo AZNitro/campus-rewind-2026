@@ -1,0 +1,117 @@
+@font-face{font-family:'Noto Serif TC';font-weight:500;src:url(assets/serif-500.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Noto Serif TC';font-weight:700;src:url(assets/serif-700.woff2) format('woff2');font-display:swap}
+body{margin:0}
+button,select{font:inherit;cursor:pointer}
+option{color:#26123A;font-size:18px}
+button:focus-visible,select:focus-visible{outline:3px solid #FFD9A0;outline-offset:3px}
+.pg{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+.pg.on{opacity:1;visibility:visible;transition:none}
+.pg.out{transform:translateY(-14px)}
+.pg.on button,.pg.on select{pointer-events:auto}
+.on .l,.out .l{animation:l .9s cubic-bezier(.2,.7,.2,1) both}
+.on .b,.out .b{animation:b 1.3s ease-out both}
+.on .c,.out .c{animation:c 1.1s cubic-bezier(.2,.7,.2,1) both}
+.on .g,.out .g{animation:g 1s cubic-bezier(.2,.7,.2,1) both}
+.on .z,.out .z{animation:z 2.4s cubic-bezier(.2,.7,.2,1) both}
+.s{transform-box:fill-box;transform-origin:center}.on .s,.out .s{animation:s .6s cubic-bezier(.3,1.5,.5,1) both}
+.x{transform-origin:0 50%;transform-box:fill-box}.on .x,.out .x{animation:x .8s cubic-bezier(.6,0,.2,1) both}
+.dr{stroke-dasharray:1}.on .dr,.out .dr{animation:dr 1.1s ease-in-out both}
+.burst{animation:burst 3.4s cubic-bezier(.35,0,.3,1) both}
+@keyframes burst{0%{opacity:0;transform:scale(.35)}36%{opacity:1;transform:scale(1.9)}48%{opacity:1;transform:scale(2.1)}100%{opacity:0;transform:scale(2.4)}}
+.cal{transform-origin:0 0;opacity:0;visibility:hidden;transform:translate(16px,70px) scale(0.5);transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+.cal.in{opacity:1;visibility:visible;transition:none;transform:translate(16px,84px) scale(0.5);animation:cam 3900ms linear both}
+.cal.in .wd{animation:wd 3900ms linear both}.ik{opacity:0}.cal.in .ik{animation:ik 3900ms linear both}
+.hd.in{animation:hd 1.2s ease 3.2s both}
+@keyframes hd{from{opacity:0}to{opacity:1}}
+@keyframes wd{0%,99.9%{opacity:0}100%{opacity:1}}
+@keyframes ik{0%,99.9%{opacity:1}100%{opacity:0}}
+@keyframes cam{0%{transform:translate(141.0px,66px) scale(0.72)}76.92%{transform:translate(141.0px,66px) scale(0.72);animation-timing-function:cubic-bezier(.65,0,.12,1)}100%{transform:translate(16px,84px) scale(0.5)}}
+.w{opacity:0}.on .w{animation:w 3.6s cubic-bezier(.4,0,.5,1) infinite}
+.on .s.tw,.out .s.tw{animation:s .6s cubic-bezier(.3,1.5,.5,1) both,tw 2.6s ease-in-out infinite alternate}
+.fl{stroke-dasharray:.001 1;opacity:0}.on .fl{animation:fl 3.4s ease-in-out infinite}
+.on .x.br,.out .x.br{animation:x .8s cubic-bezier(.6,0,.2,1) both,br 2.8s ease-in-out infinite alternate}
+.on .sun,.out .sun{animation:sun 3.4s cubic-bezier(.2,.6,.2,1) both,glow 4s ease-in-out infinite alternate}
+@keyframes l{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes b{from{opacity:0;filter:blur(18px)}to{opacity:1;filter:blur(0)}}
+@keyframes c{from{opacity:0;filter:blur(8px);transform:translateY(-22px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes g{from{opacity:0;transform:translateX(-90px) skewX(14deg)}to{opacity:1;transform:none}}
+@keyframes z{from{opacity:0;transform:scale(1.5);letter-spacing:.5em}to{opacity:1;transform:none;letter-spacing:.08em}}
+@keyframes s{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes tw{from{opacity:1}to{opacity:.4}}
+@keyframes fl{0%{opacity:0;stroke-dashoffset:0}12%{opacity:1}88%{opacity:1}100%{opacity:0;stroke-dashoffset:-1}}
+@keyframes br{from{fill-opacity:1}to{fill-opacity:.4}}
+@keyframes glow{from{filter:brightness(1)}to{filter:brightness(1.12) saturate(1.15)}}
+@keyframes w{0%{opacity:0;transform:translateX(0)}20%{opacity:.9}80%{opacity:.9}100%{opacity:0;transform:translateX(640px)}}
+@keyframes sun{from{opacity:0;transform:translateY(260px)}to{opacity:.95;transform:none}}
+
+@font-face{font-family:RewindHand;src:url(assets/hand.woff2) format('woff2');font-display:swap}
+.wm{}.on .wm,.out .wm{animation:wm .65s cubic-bezier(.3,.6,.2,1) both}
+.on .wm.dim,.out .wm.dim{animation:wm .65s cubic-bezier(.3,.6,.2,1) both,dm .8s ease forwards}
+@keyframes wm{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes dm{to{opacity:.5}}
+.gl{opacity:.35;transform-box:fill-box;transform-origin:center}.on .gl{animation:gf 2s ease both,gl 3s ease-in-out infinite alternate}
+@keyframes gf{from{opacity:0}}
+@keyframes gl{from{transform:scale(.92)}to{transform:scale(1.1)}}
+.on .fi,.out .fi{animation:fi .5s ease both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.dc{transform-box:fill-box}.on .dc{animation:dc 3.2s ease-in-out infinite alternate}
+@keyframes dc{from{transform:translateX(-4px)}to{transform:translateX(5px)}}
+.dp{opacity:0}.on .dp{animation:dp 1.05s linear infinite}
+@keyframes dp{0%{opacity:0;transform:translate(3px,-6px)}15%{opacity:.95}80%{opacity:.95}100%{opacity:0;transform:translate(-14px,96px)}}
+
+.on .dp.d2{animation-name:dq;animation-duration:.9s}
+@keyframes dq{0%{opacity:0;transform:translateY(-6px)}25%{opacity:.95}70%{opacity:.95}100%{opacity:0;transform:translate(-5px,22px)}}
+.ry{transform-box:fill-box;transform-origin:center}.on .ry{animation:ry 16s linear infinite}
+@keyframes ry{to{transform:rotate(360deg)}}
+.qa{transition:opacity .45s ease,visibility 0s}.qa.gone{opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.rp{opacity:0;filter:blur(6px);transform:translateY(10px)}.rp.in{opacity:1;filter:blur(0);transform:none;transition:opacity .6s ease .2s,filter .6s ease .2s,transform .6s ease .2s}
+.st1{opacity:0}.on .st1{animation:st1 4.5s linear both}
+@keyframes st1{0%,84%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(8px)}}
+.on .st2,.out .st2{animation:st2 1.1s cubic-bezier(.2,.7,.2,1) 4.1s both}
+@keyframes st2{from{opacity:0;transform:translateY(46px) scale(.96)}to{opacity:1;transform:none}}
+.on .lb,.out .lb{animation:lb .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lb{from{opacity:0;visibility:hidden;transform:translateY(14px)}1%{visibility:visible}to{opacity:1;visibility:visible;transform:none}}
+.on .hi{animation:hi 4.8s ease-in-out infinite}
+@keyframes hi{0%,100%{opacity:.5;transform:translateY(3px)}40%{opacity:1;transform:translateY(-3px)}}
+.on .tw3{animation:tw3 4s ease-in-out infinite alternate}
+@keyframes tw3{from{opacity:1}to{opacity:.35}}
+.ft{position:absolute;inset:0}.on .ft{animation:ft 3.2s ease-in-out infinite alternate}
+@keyframes ft{from{transform:translateY(-4px) rotate(-.5deg)}to{transform:translateY(5px) rotate(.5deg)}}
+.ev{position:absolute;inset:0;transition:transform 1s cubic-bezier(.3,.7,.2,1) .45s}.ev.op{transform:translateY(150px)}
+.pp{transform:translateY(285px);transition:transform 1.25s cubic-bezier(.25,.7,.2,1) .6s}.op .pp{transform:translateY(-64px)}.l2 .pp{height:530px!important;transform:translateY(335px)}.op.l2 .pp{transform:translateY(-54px)}
+.fp{z-index:4;transform-origin:50% 0;transform:perspective(900px) rotateX(0deg);transition:transform .6s ease-in-out .1s,z-index 0s linear .4s}.op .fp{z-index:1;transform:perspective(900px) rotateX(180deg)}
+.sl{transition:opacity .25s ease}.op .sl{opacity:0}
+.on .l,.out .l{animation-duration:.55s}.on .b,.out .b{animation-duration:.75s}.on .c,.out .c,.on .g,.out .g{animation-duration:.65s}
+.on .x:not(.br),.out .x:not(.br){animation-duration:.5s}.on .dr,.out .dr{animation-duration:.75s}
+.bw{transform-origin:0 50%}.on .bw,.out .bw{animation:x .9s cubic-bezier(.3,.7,.2,1) both,bw 2.6s ease-in-out infinite alternate}
+@keyframes bw{from{opacity:1}to{opacity:.5}}
+.gw{overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+.on .gr,.out .gr{animation:gr 24s linear infinite}
+@keyframes gr{to{transform:translateY(-50%)}}
+.on .s.tk,.out .s.tk{animation:s .6s cubic-bezier(.3,1.5,.5,1) both,tk var(--t) ease-in-out infinite}
+@keyframes tk{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.12;transform:scale(.6)}}
+.on .s.tk.fl2,.out .s.tk.fl2{animation:s .6s cubic-bezier(.3,1.5,.5,1) both,fl2 calc(var(--t) * 1.5) ease-in-out infinite}
+@keyframes fl2{0%,100%{opacity:.35;transform:scale(.45) rotate(0)}45%{opacity:1;transform:scale(1.25) rotate(12deg)}60%{opacity:1;transform:scale(1.1) rotate(16deg)}}
+.ga{opacity:0}.on .ga,.out .ga{animation:ga 1.15s cubic-bezier(.5,0,.2,1) both}
+@keyframes ga{0%{opacity:0;transform:translate(var(--x),var(--y))}15%{opacity:1;transform:translate(var(--x),var(--y))}82%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.on .rn,.out .rn{animation:rn .8s ease both,rg 3.2s ease-in-out infinite alternate}
+@keyframes rn{from{opacity:0;filter:blur(9px)}to{opacity:1;filter:blur(0)}}
+@keyframes rg{from{text-shadow:0 0 6px rgba(255,214,140,.1)}to{text-shadow:0 0 26px rgba(255,214,140,.75)}}
+.cr{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}.cr.in{opacity:1;visibility:visible;transition:opacity .3s ease}
+.nw,.nw *{animation-delay:-60s!important}
+.on .tw2{animation:tw 2.4s ease-in-out infinite alternate}
+
+.sw{transform-box:view-box}.sw{transform-origin:60px 20px}.on .sw{animation:sw 4.6s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+.on .lt,.out .lt{animation:lt .9s linear both,lb2 3.4s ease-in-out infinite alternate}
+@keyframes lt{0%{opacity:0}12%{opacity:.9}22%{opacity:.1}38%{opacity:.1}46%{opacity:1}56%{opacity:.35}66%,100%{opacity:1}}
+@keyframes lb2{from{filter:brightness(1)}to{filter:brightness(1.18)}}
+.on .lo{animation:lo0 9s linear infinite both}.on .lo1{animation-name:lo1}.on .lo2{animation-name:lo2}.on .lo3{animation-name:lo3}
+@keyframes lo0{0%{opacity:0}3%,20%{opacity:1}21.5%,96%{opacity:0}100%{opacity:0}}
+@keyframes lo1{0%{opacity:0}3%,33%{opacity:1}34.5%,100%{opacity:0}}
+@keyframes lo2{0%{opacity:0}3%,46%{opacity:1}47.5%,100%{opacity:0}}
+@keyframes lo3{0%{opacity:0}3%,92%{opacity:1}94%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.w{display:none}}
+html,body{height:100%;background:#2B1B4E;overflow:hidden;overscroll-behavior:none}#stage{position:fixed;inset:0;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.sky{left:var(--x);right:var(--x);top:var(--y);bottom:var(--y)}.cr{box-shadow:0 0 0 1200px #2B1B4E}button{font-family:inherit}
