@@ -290,7 +290,7 @@ if (w !== shown) { shown = w; hi.forEach((e2, j) => { e2.style.opacity = j === w
 draw(t0);
 }
 music() {
-const list = ["assets/music-1.mp4", "assets/music-2.mp4"];
+const list = ["assets/music-1.mp4?v=f4930b94", "assets/music-2.mp4?v=8f2ac569"];
 if (!list.length) return;
 const want = this.state.mus && this.state.page > 1 && !document.hidden ? (this.state.page < 9 ? 0 : 1) : -1;
 if (want < 0 && !this.au) return;
@@ -518,7 +518,7 @@ function render(){const v=I.renderVals();B.forEach(([e,n,t])=>{const m=t.match(/
 
 // H.264 plays everywhere, WebM is the spare
 const mp4 = document.createElement('video').canPlayType('video/mp4; codecs="avc1.640020"') !== '';
-document.querySelectorAll('video[data-src]').forEach((v) => { v.muted = true; v.dataset.f = 'assets/' + v.dataset.src + (mp4 ? '.mp4' : '.webm'); if (v.dataset.src !== 'day') v.src = v.dataset.f; });
+document.querySelectorAll('video[data-src]').forEach((v) => { v.muted = true; v.dataset.f = 'assets/' + v.dataset.src + (mp4 ? '.mp4' : '.webm') + '?v=7e22cd8e'; if (v.dataset.src !== 'day') v.src = v.dataset.f; });
 const dayNow = () => { const v = document.querySelector('video[data-src="day"]'); if (!v.src) v.src = v.dataset.f; };
 const stage = document.getElementById('stage'), root = stage.firstElementChild;
 function fit() {

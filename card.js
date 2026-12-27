@@ -8,7 +8,7 @@ const picture = (src) => new Promise((ok, no) => { const i = new Image(); i.onlo
 const svg = (s) => picture('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s));
 
 async function painter(info) {
-const word = await picture('assets/word.webp'), poster = await picture('assets/poster.jpg');
+const word = await picture('assets/word.webp?v=14a9060d'), poster = await picture('assets/poster.jpg?v=5ac55f19');
 const icon = info.icon ? await svg(info.icon.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace(/width="\d+"/, 'width="200"').replace(/height="\d+"/, 'height="192"').replace(/style="[^"]*"/, '')) : null;
 const light = await svg('<svg xmlns="http://www.w3.org/2000/svg" width="660" height="1200" viewBox="-50 0 220 400"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE0A0" stop-opacity=".61"/><stop offset=".45" stop-color="#FFDFA6" stop-opacity=".24"/><stop offset="1" stop-color="#FFDFA6" stop-opacity="0"/></linearGradient><radialGradient id="b"><stop offset="0" stop-color="#FFDB8A" stop-opacity=".75"/><stop offset="1" stop-color="#FFDB8A" stop-opacity="0"/></radialGradient><filter id="f" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="5.6"/></filter></defs><path d="M22 112L-22 390H142L98 112Z" fill="url(#a)" filter="url(#f)"/><circle cx="60" cy="120" r="46" fill="url(#b)"/><path d="M43 111A17 17 0 0 0 77 111Z" fill="#FFD36B"/></svg>');
 await Promise.all([document.fonts.load('41px RewindHand', info.lines.join('')), document.fonts.load("700 20px 'Noto Serif TC'", info.name + info.wx + info.url)]);
@@ -64,7 +64,7 @@ const t = { codec, width: W, height: H, bitrate: 5e6, framerate: FPS, ...(kind =
 try { if ((await VideoEncoder.isConfigSupported(t)).supported) { cfg = t; break; } } catch (e) {}
 }
 if (!cfg) { p.draw(12); const b = await new Promise((r) => p.c.toBlob(r, 'image/png')); return new File([b], 'campus-rewind-2026.png', { type: 'image/png' }); }
-const { Muxer, ArrayBufferTarget } = await import(new URL('assets/mp4-muxer.js', document.baseURI).href);
+const { Muxer, ArrayBufferTarget } = await import(new URL('assets/mp4-muxer.js?v=ce0194f0', document.baseURI).href);
 const target = new ArrayBufferTarget(), mux = new Muxer({ target, video: { codec: kind, width: W, height: H, frameRate: FPS }, fastStart: 'in-memory' });
 let bad = null;
 const enc = new VideoEncoder({ output: (c, m) => mux.addVideoChunk(c, m), error: (e) => { bad = e; } });
