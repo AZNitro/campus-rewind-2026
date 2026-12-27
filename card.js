@@ -66,7 +66,12 @@ try { if ((await VideoEncoder.isConfigSupported(t)).supported) { cfg = t; break;
 }
 if (!cfg) { p.draw(12); const b = await new Promise((r) => p.c.toBlob(r, 'image/png')); return new File([b], 'campus-rewind-2026.png', { type: 'image/png' }); }
 const { Muxer, ArrayBufferTarget } = await import(new URL('assets/mp4-muxer.js?v=ce0194f0', document.baseURI).href);
-const target = new ArrayBufferTarget(), mux = new Muxer({ target, video: { codec: kind, width: W, height: H, frameRate: FPS }, fastStart: 'in-memory' });
+// the song comes ready-made (AAC packets), so no phone has to encode sound; without it the film is silent
+let song = null;
+try { const r = await fetch('assets/card-song.bin?v=7baae81c'); if (r.ok) { const b = await r.arrayBuffer(), v = new DataView(b), n = v.getUint16(0, true); let o = 2 + n * 2; song = []; for (let i = 0; i < n; i++) { const s = v.getUint16(2 + i * 2, true); song.push(new Uint8Array(b, o, s)); o += s; } } } catch (e) {}
+const target = new ArrayBufferTarget(), mux = new Muxer({ target, video: { codec: kind, width: W, height: H, frameRate: FPS }, ...(song ? { audio: { codec: 'aac', numberOfChannels: 2, sampleRate: 44100 } } : {}), fastStart: 'in-memory' });
+let sung = 0; const TICK = 1024e6 / 44100;
+const sing = (to) => { while (song && sung < song.length && sung * TICK <= to) { mux.addAudioChunkRaw(song[sung], 'key', Math.round(sung * TICK), Math.round(TICK), sung ? undefined : { decoderConfig: { codec: 'mp4a.40.2', numberOfChannels: 2, sampleRate: 44100, description: new Uint8Array([0x12, 0x10]) } }); sung++; } };
 let bad = null;
 const enc = new VideoEncoder({ output: (c, m) => mux.addVideoChunk(c, m), error: (e) => { bad = e; } });
 enc.configure(cfg);
@@ -77,13 +82,13 @@ if (bad) throw bad;
 if (gone()) { enc.close(); return null; }
 p.draw(i / FPS);
 const f = new VideoFrame(p.c, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
-enc.encode(f, { keyFrame: i % 60 === 0 }); f.close();
+enc.encode(f, { keyFrame: i % 60 === 0 }); f.close(); sing(i * 1e6 / FPS);
 if (i % 6 === 0) tell(Math.round(i / N * 100));
 // keep to real time, so the clouds behind move at their own speed
 const late = performance.now() - t0 - slip - (i + 1) * 1000 / FPS; if (late > 0) slip += late;
 await nap(Math.max(0, -late)); while (enc.encodeQueueSize > 6 && !bad) await nap(8);
 }
-await enc.flush(); if (bad) throw bad; enc.close(); mux.finalize();
+await enc.flush(); if (bad) throw bad; sing(1e9); enc.close(); mux.finalize();
 return new File([target.buffer], 'campus-rewind-2026.mp4', { type: 'video/mp4' });
 }
 window.rewindCard = film;
