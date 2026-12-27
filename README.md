@@ -44,6 +44,6 @@ python3 -m http.server 8000
 - 影片打包：mp4-muxer（MIT，© 2023 Vanilagy）
 - 地圖：Natural Earth（公有領域）
 - 校名書法：國立臺中科技大學，經學校同意使用，請勿另作他用
-- 第 5、7 頁部分句子：NUTC Nexus（AI），經人工修改；其他句子與程式：Claude（AI）協助
+- 卡片和第 5、7 頁部分句子：NUTC Nexus（AI），經人工修改；其他句子與程式：Claude（AI）協助
 
 意見：nutcnexus@ad1.nutc.edu.tw

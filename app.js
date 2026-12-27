@@ -321,7 +321,7 @@ else if (!this.touch()) { const a = document.createElement('a'); a.href = URL.cr
 return;
 }
 const v = this.renderVals(), k = this.state.keep || 1, box = this.root.querySelector('[data-wx]'), pic = box && [...box.querySelectorAll('svg')].find((e) => getComputedStyle(e).display !== 'none');
-const info = { lines: v['s' + k].split('\n'), name: v.cls, wx: box && getComputedStyle(box).display !== 'none' ? v.wxT : '', icon: pic ? pic.outerHTML : '', url: (location.host + location.pathname).replace(/(index\.html)?$/, '').replace(/\/$/, ''), video: this.vid('card') };
+const info = { lines: v['s' + k].split('\n'), by: v.byV === 'none' ? [] : ['NUTC Nexus（AI）'], name: v.cls, wx: box && getComputedStyle(box).display !== 'none' ? v.wxT : '', icon: pic ? pic.outerHTML : '', url: (location.host + location.pathname).replace(/(index\.html)?$/, '').replace(/\/$/, ''), video: this.vid('card') };
 this.file = null; this.setState({ shared: 'm', pct: 0 });
 const gone = () => this.state.shared !== 'm' || this.state.page !== 16;
 window.rewindCard(info, (pct) => { if (!gone()) this.setState({ pct }); }, gone).then((f) => { if (f && !gone()) { this.file = f; this.setState({ shared: 'r' }); } else if (this.state.shared === 'm') this.setState({ shared: false }); }, (e) => { console.warn(e); this.setState({ shared: 'x' }); });
@@ -458,12 +458,12 @@ const best = c[12].findIndex((x, i) => i % 2 === 0 && x === max) / 2, kd = this.
 const qz = this.quiz();
 const duo = (l) => l.map((x, i) => (l.length > 1 && i % 2 === 0 ? '\n' : '') + x).join('、').replace(/、\n/g, '、\n');
 const gd = (c[3].match(/[一二三四五]/g) || []).pop(), grad = !s.all && ((c[1] === '五專' && gd === '五') || (c[1] === '二專' && gd === '二') || (c[1] === '二技' && gd === (c[0] ? '二' : '四')) || (c[1] === '四技' && gd === '四') || (c[1] === '二技' && gd === '四')), left = Math.ceil((new Date(c[0] ? '2027-06-12T00:00:00+08:00' : '2027-06-11T00:00:00+08:00').getTime() - Date.now()) / 864e5), soon = grad && left > 0;
-const seat = '謝謝幫我\n占位子的\n那個人。', next = '下學期，\n還要坐\n你旁邊。', door = '教室關燈了，\n我們還在\n門口聊天。', photo = '今年的合照，\n記得\n傳給我。', pen = '跟你借的筆，\n還在\n我這裡。', home = '到家了，\n記得\n說一聲。', work = '下班以後，\n還好\n有你們。', hold = '畢業以後，\n誰幫我\n占位子？', call = '畢業以後，\n換你\n先約我。', off = '別人放假，\n我們\n在上課。', name = '開學那天，\n我還不知道\n你的名字。', lift = '謝謝幫我\n按住電梯\n的那個人。';
-const lines = s.all ? [lift, pen, seat, door] : grad ? (c[19] ? [hold, call, off, photo] : eve ? [hold, call, work, home] : [hold, call, door, photo, pen]) : c[19] ? [off, seat, next, photo, pen] : eve ? [c[18] ? name : next, work, home, seat, pen] : c[18] ? [name, next, seat, door, pen] : [seat, next, door, photo, pen];
+const seat = '差點沒位子，\n還好你\n幫我留著。', next = '下學期，\n也坐我\n旁邊吧。', door = '教室關燈了，\n跟你們聊著\n就忘了走。', pen = '那支筆\n快變我的了，\n改天還你。', wait = '你等我\n收東西，\n我記得。', lunch = '中午選半天，\n最後還是\n跟你一起吃。', name = '開學還不知道\n你叫什麼，\n現在什麼都聊。', meal = '畢業後，\n也別忘了\n找我吃飯。', miss = '以後沒人\n幫我留位子了，\n有點想你們。', work = '下班趕來，\n還能\n遇見你們。', home = '回家路上小心，\n到家\n跟我說一聲。', off = '別人放假，\n我們\n又碰面了。', hall = '常在走廊\n遇見你，\n你叫什麼？';
+const lines = s.all ? [hall, pen, seat, door] : grad ? (c[19] ? [meal, miss, off, lunch] : eve ? [meal, miss, work, home] : [meal, miss, door, wait, pen]) : c[19] ? [off, lunch, next, seat, pen] : eve ? [c[18] ? name : next, work, home, seat, pen] : c[18] ? [name, next, seat, lunch, pen] : [seat, next, pen, lunch, door];
 const days = Math.max(1, Math.floor((Date.now() - new Date((s.all ? '2026-09-07' : c[17]) + 'T00:00:00+08:00').getTime()) / 864e5) + 1);
 const two = !s.all && this.lets.includes(c[0] + c[1] + c[3]);
 const unit = c[1] === '五專' || c[1] === '二專' ? '科' : '系', tn = c[10], few = c[5] < 200 && !c[18];
-lines.push('明年，\n也會有人\n打開那盞燈。'); this.cnt = lines.length;
+lines.push('明年，\n也會有人\n打開那盞燈。'); this.cnt = lines.length; out.byV = (s.keep || 1) === lines.length ? 'none' : 'block';
 for (let i = 1; i <= 6; i++) { out['s' + i] = lines[i - 1] || ''; out['o' + i] = (s.keep || 1) === i ? 1 : 0; }
 return Object.assign(out, this.h, {
 evP: s.open ? 'none' : 'auto',

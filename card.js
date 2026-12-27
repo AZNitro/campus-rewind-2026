@@ -46,7 +46,7 @@ g.beginPath(); g.rect(x - 20, y - 160, w * q, 230); g.clip();
 g.lineWidth = 2.2; g.fillText(l, x, y); g.strokeText(l, x, y); g.restore();
 });
 const B = '700 $ ' + SERIF, f = ease(part(t, 4.7, 5.4)), e = ease(part(t, 5.2, 5.9));
-text('2026 Campus Rewind', 84, 1250, 44, B, f);
+info.by.concat('2026 Campus Rewind').forEach((l, i) => text(l, 84, 1250 + i * 64, 44, B, f));
 g.globalAlpha = .45 * e; g.fillRect(84, 1448, 912, 3); g.globalAlpha = 1;
 let size = 48; g.font = B.replace('$', size + 'px'); const need = g.measureText(info.name).width + (info.wx ? g.measureText(info.wx).width + 150 : 0); if (need > 912) size = Math.floor(size * 912 / need);
 text(info.name, 84, 1532, size, B, e);
