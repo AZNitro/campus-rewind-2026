@@ -453,7 +453,7 @@ this.raf = requestAnimationFrame(step);
 }
 renderVals() {
 const s = this.state, p = s.page, out = {};
-for (let i = 1; i <= 16; i++) out['c' + i] = 'pg' + (i === p ? (s.still ? ' on nw' : ' on') : i === s.prev ? ' out nw' : '');
+for (let i = 1; i <= 16; i++) out['c' + i] = 'pg' + (i === p ? (s.still ? ' on nw' : ' on') : i === s.prev ? (s.still ? ' out nw cut' : ' out nw') : '');
 for (let i = 1; i <= 3; i++) { out['gb' + i] = s.guess === i ? '#FFFFFF' : 'rgba(20,12,48,.35)'; out['gc' + i] = s.guess === i ? '#26123A' : '#FFFFFF'; }
 const u = s.up, c = this.data[s.K], eve = c[0] === 1 && !c[19] && (c[1] === '四技' || c[1] === '碩專班'), mode = c[13] ? 'D' : c[16] ? 'E' : 'Z';
 const pick = (a) => a[(s.K * 7 + this.seed) % a.length], max = Math.max(...c[12].filter((x, i) => i % 2 === 0)), gap = Math.max(...c[12].map((x, i) => i % 2 && c[12][i - 1] >= 3 ? x : 0)), at = c[12].indexOf(max) / 2;
@@ -542,3 +542,4 @@ fit();
 document.querySelectorAll('.st2 div').forEach((e) => { if (!e.children.length && e.textContent === '短網址放這裡') e.textContent = (location.host + location.pathname).replace(/(index\.html)?$/, '').replace(/\/$/, ''); });
 document.fonts.ready.then(() => { render(); I.componentDidMount(); window.I = I; });
 render();
+stage.offsetWidth; stage.classList.remove('boot'); // all pages are in place: show them, with no fade

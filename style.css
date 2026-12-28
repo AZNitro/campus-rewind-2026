@@ -101,6 +101,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #FFD9A0;outline-offs
 @keyframes rg{from{text-shadow:0 0 6px rgba(255,214,140,.1)}to{text-shadow:0 0 26px rgba(255,214,140,.75)}}
 .cr{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}.cr.in{opacity:1;visibility:visible;transition:opacity .3s ease}
 .nw,.nw *{animation-delay:-60s!important}
+.pg.cut{transition:none}
 .on .tw2{animation:tw 2.4s ease-in-out infinite alternate}
 
 .sw{transform-box:view-box}.sw{transform-origin:60px 20px}.on .sw{animation:sw 4.6s ease-in-out infinite alternate}
@@ -114,4 +115,4 @@ button:focus-visible,select:focus-visible{outline:3px solid #FFD9A0;outline-offs
 @keyframes lo2{0%{opacity:0}3%,46%{opacity:1}47.5%,100%{opacity:0}}
 @keyframes lo3{0%{opacity:0}3%,92%{opacity:1}94%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.w{display:none}}
-html,body{height:100%;background:#2B1B4E;overflow:hidden;overscroll-behavior:none}#stage{position:fixed;inset:0;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#stage.box{background:#000}#stage.box>div{overflow:hidden}.sky{left:var(--x);right:var(--x);top:var(--y);bottom:var(--y)}.cr{box-shadow:0 0 0 1200px #2B1B4E}button{font-family:inherit}
+html,body{height:100%;background:#2B1B4E;overflow:hidden;overscroll-behavior:none}#stage{position:fixed;inset:0;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#stage.boot{opacity:0}.boot *{transition:none!important}#stage.box{background:#000}#stage.box>div{overflow:hidden}.sky{left:var(--x);right:var(--x);top:var(--y);bottom:var(--y)}.cr{box-shadow:0 0 0 1200px #2B1B4E}button{font-family:inherit}
