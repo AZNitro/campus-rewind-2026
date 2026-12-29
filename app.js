@@ -152,33 +152,7 @@ if (!this.root) return;
 const c = this.data[K], NS = 'http://www.w3.org/2000/svg', box = (k) => this.root.querySelector('[data-box="' + k + '"]');
 const wipe = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
 const mk = (tag, at) => { const e = document.createElementNS(NS, tag); Object.keys(at).forEach((k) => e.setAttribute(k, at[k])); return e; };
-let sd = 7;
-const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
-const st = box('stars');
-if (st) {
-wipe(st);
-const n = c[7], room = c[6], el = this.root.querySelector('[data-room]'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
-cv.width = 390; cv.height = 190;
-const face = (s) => { cx.font = '500 ' + s + 'px ' + getComputedStyle(el).fontFamily; }, wide = (s) => { face(s); return room.split('').reduce((a, ch) => a + cx.measureText(ch).width - 0.03 * s, 0); };
-const fs = Math.min(152, Math.floor(152 * 340 / wide(152)));
-el.style.fontSize = fs + 'px';
-face(fs); cx.fillStyle = '#000';
-const mt = cx.measureText('0'), up = mt.fontBoundingBoxAscent || fs * 0.9, dn = mt.fontBoundingBoxDescent || fs * 0.25; let at = 24;
-room.split('').forEach((ch) => { cx.fillText(ch, at, (fs - up - dn) / 2 + up); at += cx.measureText(ch).width - 0.03 * fs; });
-const px = cx.getImageData(0, 0, 390, 190).data, ink = [];
-for (let y = 0; y < 190; y += 2) for (let x = 0; x < 390; x += 2) if (px[(y * 390 + x) * 4 + 3] > 140) ink.push([x, y + 128]);
-const pts = [], near = n > 320 ? 125 : n > 130 ? 190 : 270, tw = Math.ceil(n / 160), fly = Math.min(n, 240), tint = '#FFE2A2';
-for (let t = 0; pts.length < n && t < 60000; t++) { const x = 18 + rnd() * 354, y = 306 + rnd() * 298; if (pts.every((p) => (p[0] - x) ** 2 + (p[1] - y) ** 2 > near)) pts.push([x, y]); }
-pts.forEach((p, i) => {
-const r = [2.2, 2.8, 3.4, 4.2][Math.floor(rnd() * 4)] + (n < 40 ? 1.4 : n > 320 ? -0.7 : 0), big = i % 12 === 5, a = (0.15 + i * 0.5 / Math.max(n, 40)).toFixed(2), w = r * 3.4;
-const e = big ? mk('path', { class: 's tk fl2', d: 'M0 ' + -w + 'Q' + w * 0.12 + ' ' + -w * 0.12 + ' ' + w + ' 0Q' + w * 0.12 + ' ' + w * 0.12 + ' 0 ' + w + 'Q' + -w * 0.12 + ' ' + w * 0.12 + ' ' + -w + ' 0Q' + -w * 0.12 + ' ' + -w * 0.12 + ' 0 ' + -w + 'Z', fill: tint }) : mk('circle', { class: i % tw ? 's' : 's tk', cx: p[0].toFixed(0), cy: p[1].toFixed(0), r: r.toFixed(1), fill: tint });
-e.style.setProperty('--t', (1.3 + rnd() * 2.2).toFixed(2) + 's'); e.style.animationDelay = a + 's, ' + (Number(a) + 0.6 + rnd() * 1.6).toFixed(2) + 's';
-if (big) { const w2 = mk('g', { transform: 'translate(' + p[0].toFixed(0) + ' ' + p[1].toFixed(0) + ')' }); w2.appendChild(e); st.appendChild(w2); } else st.appendChild(e);
-if (i >= fly || !ink.length) return;
-const q = ink[Math.floor((i + rnd()) * ink.length / fly) % ink.length], f = mk('circle', { class: 'ga', cx: q[0], cy: q[1], r: '2.4', fill: tint });
-f.style.setProperty('--x', (p[0] - q[0]).toFixed(0) + 'px'); f.style.setProperty('--y', (p[1] - q[1]).toFixed(0) + 'px'); f.style.animationDelay = (0.55 + rnd() * 0.45).toFixed(2) + 's'; st.appendChild(f);
-});
-}
+this.make5(c);
 const grid = (k, n, d, fill) => {
 const g = box(k);
 if (!g) return;
@@ -241,6 +215,64 @@ return (d < 0 ? '少了 ' : '多了 ') + n + ' 小時，\n' + q(a);
 }
 note() { const e = this.root.querySelector('[data-fb]'), t = e ? e.value.trim() : '', s = this.state, c = this.data[s.K]; return t && t + '\n\n—\n選的班級：' + (s.all ? '全校' : (c[0] ? '進修部 ' : '日間部 ') + c[1] + ' ' + c[4]); }
 dim(u) { if (this.root) this.root.querySelectorAll('[data-late]').forEach((e) => { e.style.opacity = u === 2 ? '.22' : '1'; }); }
+make5(c) {
+const n = c[7], room = c[6], el = this.root.querySelector('[data-room]'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+let sd = 7;
+const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+cv.width = 390; cv.height = 190;
+const face = (s) => { cx.font = '500 ' + s + 'px ' + getComputedStyle(el).fontFamily; }, wide = (s) => { face(s); return room.split('').reduce((a, ch) => a + cx.measureText(ch).width - 0.03 * s, 0); };
+const fs = Math.min(152, Math.floor(152 * 340 / wide(152)));
+el.style.fontSize = fs + 'px';
+face(fs); cx.fillStyle = '#000';
+const mt = cx.measureText('0'), up = mt.fontBoundingBoxAscent || fs * 0.9, dn = mt.fontBoundingBoxDescent || fs * 0.25; let at = 24;
+room.split('').forEach((ch) => { cx.fillText(ch, at, (fs - up - dn) / 2 + up); at += cx.measureText(ch).width - 0.03 * fs; });
+const px = cx.getImageData(0, 0, 390, 190).data, ink = [];
+for (let y = 0; y < 190; y += 2) for (let x = 0; x < 390; x += 2) if (px[(y * 390 + x) * 4 + 3] > 140) ink.push([x, y + 128]);
+// one star for each period: thicker in the middle of the sky, thinner at its edges
+const stars = []; let near = n > 320 ? 110 : n > 130 ? 170 : 300, miss = 0;
+while (stars.length < n) {
+const x = 8 + rnd() * 374, y = 452 + (rnd() + rnd() + rnd() * 0.7 - 1.35) * 132;
+if (y < 298 || y > 606 || stars.some((p) => (p[0] - x) ** 2 + (p[1] - y) ** 2 < near)) { if (++miss > 60) { miss = 0; near *= 0.94; } continue; }
+const i = stars.length, big = i % 12 === 5;
+stars.push([x, y, big ? 5.5 + rnd() * 4.5 : (1.1 + 2.3 * rnd() ** 2.2) * (n < 60 ? 1.35 : n > 320 ? 0.85 : 1), big, 1.1 + rnd() * 1.9, rnd() * 6.3]);
+}
+const N = ink.length ? 240 : 0, bits = [];
+for (let i = 0; i < N; i++) { const q = ink[Math.floor((i + rnd()) * ink.length / N) % ink.length]; bits.push([q[0], q[1], Math.floor(rnd() * n), rnd() * 0.4, (rnd() - 0.5) * 70]); }
+this.s5 = { stars, bits };
+}
+sky5(on) {
+cancelAnimationFrame(this.sr);
+const cv = this.root && this.root.querySelector('[data-sky5]'), tint = '#FFE2A2';
+if (!cv || !this.s5 || !on) return;
+const { stars, bits } = this.s5, g = cv.getContext('2d'), calm = this.calm(), t0 = performance.now(), T = 110;
+if (cv.width !== 780) { cv.width = 780; cv.height = 1020; }
+const dot = document.createElement('canvas'); dot.width = dot.height = 48;
+const d = dot.getContext('2d'), gr = d.createRadialGradient(24, 24, 0, 24, 24, 24);
+gr.addColorStop(0, tint); gr.addColorStop(0.36, tint); gr.addColorStop(0.44, tint + '55'); gr.addColorStop(1, tint + '00'); d.fillStyle = gr; d.fillRect(0, 0, 48, 48);
+const put = (x, y, r, a) => { g.globalAlpha = a; const w = r * 2 / 0.4; g.drawImage(dot, x - w / 2, y - T - w / 2, w, w); };
+const spark = (x, y, r, a, turn) => { const c = Math.cos(turn) * r, s = Math.sin(turn) * r, k = 0.12; g.globalAlpha = a; g.fillStyle = tint; g.beginPath(); g.moveTo(x + s, y - T - c); [[c, s], [-s, c], [-c, -s], [s, -c]].forEach((q, i, l) => { const p = l[(i + 3) % 4]; g.quadraticCurveTo(x + (p[0] + q[0]) * k, y - T + (p[1] + q[1]) * k, x + q[0], y - T + q[1]); }); g.fill(); };
+const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (v) => v < 0.5 ? 4 * v ** 3 : 1 - (2 - 2 * v) ** 3 / 2;
+const fly = (b, u) => { const s = stars[b[2]], e = ease(u), w = Math.sin(u * Math.PI) * b[4]; put(s[0] + (b[0] - s[0]) * e + w, s[1] + (b[1] - s[1]) * e, 1.9, clamp(u * 6)  * (1 - clamp((u - 0.93) / 0.07) * 0.15)); };
+let last = 0;
+const draw = (now) => {
+if (!calm) this.sr = requestAnimationFrame(draw);
+const t = calm ? 9 : (now - t0) / 1000 + (this.still || this.quick ? 9 : 0);
+if (t > 3.4 && now - last < 30) return;
+last = now;
+g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 390, 510);
+stars.forEach((s, i) => {
+const a = clamp((t - 0.55 - i * 1.1 / stars.length) / 0.35); if (!a) return;
+const pop = a < 1 ? 1 + 0.9 * Math.sin(a * Math.PI) : 1, tw = 0.5 + 0.5 * Math.sin(now / 1000 * s[4] * 2 + s[5]);
+if (s[3]) spark(s[0], s[1], s[2] * pop * (0.6 + 0.6 * tw), a * (0.45 + 0.55 * tw), tw * 0.22); else put(s[0], s[1], s[2] * pop, a * (0.5 + 0.5 * tw));
+});
+// then they fly up and draw the room number, which takes over from them
+if (t < 3.5) { const gone = 1 - clamp((t - 3) / 0.45); bits.forEach((b) => { const u = clamp((t - 1.75 - b[3]) / 0.9); if (u > 0 && gone > 0) { if (u < 1) fly(b, u); else put(b[0], b[1], 1.9, 0.85 * gone); } }); }
+// afterwards a star goes up now and then
+else if (!calm && bits.length) for (let k = Math.max(0, Math.floor((t - 6.2) / 0.55)); k * 0.55 + 4 < t; k++) { const b = bits[k * 37 % bits.length], u = (t - 4 - k * 0.55) / 2; if (u > 0 && u < 1) { const s = stars[b[2]], e = ease(u); put(s[0] + (b[0] - s[0]) * e + Math.sin(u * Math.PI) * b[4], s[1] + (b[1] - s[1]) * e, 1.7, Math.sin(u * Math.PI) * 0.9); } }
+g.globalAlpha = 1;
+};
+draw(t0);
+}
 earth(on) {
 const c = this.root && this.root.querySelector('[data-earth]');
 cancelAnimationFrame(this.gr);
@@ -348,8 +380,8 @@ if (n === 1) this.inkStart();
 if (n === 2 && !still && !this.calm()) this.later(7500);
 this.shown = still ? performance.now() : 0;
 this.card(n === 16);
-this.quick = 0; this.earth(n === 12); this.music();
-if (n === 16 && !this.state.keep) this.setState({ keep: 1 + Math.floor(Math.random() * (this.cnt || 5)) });
+this.quick = 0; this.earth(n === 12); this.sky5(n === 5); this.music();
+if (n === 16 && !this.state.keep) this.setState({ keep: this.first ? 1 : 1 + Math.floor(Math.random() * (this.cnt || 5)) });
 if (n >= 9) dayNow();
 const day = this.vid('day');
 if (day) { if (n >= 15 && !this.calm()) this.play(day); else day.pause(); }
@@ -434,7 +466,7 @@ cancelAnimationFrame(this.raf);
 this.els = null;
 if (!this.root) return;
 const show = (el, x) => { el.textContent = Math.round(x).toLocaleString('en-US'); };
-const els = Array.from(this.root.querySelectorAll('[data-page="' + n + '"] [data-n]')).map((el) => ({ el, to: Number(el.dataset.n), d: Number(el.dataset.d) * 1000 }));
+const els = Array.from(this.root.querySelectorAll('[data-page="' + n + '"] [data-n]')).map((el) => ({ el, to: Number(el.dataset.n), d: Number(el.dataset.d) * 1000, w: Number(el.dataset.w) }));
 if (!els.length) return;
 if (this.calm() || this.still) { els.forEach((o) => show(o.el, o.to)); this.els = null; return; }
 els.forEach((o) => show(o.el, 0));
@@ -443,8 +475,8 @@ const t0 = performance.now();
 const step = (now) => {
 let busy = false;
 els.forEach((o) => {
-const t = Math.max(0, Math.min(1, (now - t0 - o.d) / 1000));
-show(o.el, o.to * (1 - Math.pow(1 - t, 4)));
+const t = Math.max(0, Math.min(1, (now - t0 - o.d) / 1000 / (o.w || 1)));
+show(o.el, o.to * (o.w ? t : 1 - Math.pow(1 - t, 4)));
 if (t < 1) busy = true;
 });
 if (busy) this.raf = requestAnimationFrame(step); else this.els = null;
@@ -464,6 +496,7 @@ const duo = (l) => l.map((x, i) => (l.length > 1 && i % 2 === 0 ? '\n' : '') + x
 const gd = (c[3].match(/[一二三四五]/g) || []).pop(), grad = !s.all && ((c[1] === '五專' && gd === '五') || (c[1] === '二專' && gd === '二') || (c[1] === '二技' && gd === (c[0] ? '二' : '四')) || (c[1] === '四技' && gd === '四') || (c[1] === '二技' && gd === '四')), left = Math.ceil((new Date(c[0] ? '2027-06-12T00:00:00+08:00' : '2027-06-11T00:00:00+08:00').getTime() - Date.now()) / 864e5), soon = grad && left > 0;
 const seat = '差點沒位子，\n還好你\n幫我留著。', next = '下學期，\n也坐我\n旁邊吧。', door = '教室關燈了，\n跟你們聊著\n就忘了走。', pen = '那支筆\n快變我的了，\n改天還你。', wait = '你等我\n收東西，\n我記得。', lunch = '中午選半天，\n最後還是\n跟你一起吃。', name = '開學還不知道\n你叫什麼，\n現在什麼都聊。', meal = '畢業後，\n也別忘了\n找我吃飯。', miss = '以後沒人\n幫我留位子了，\n有點想你們。', work = '下班趕來，\n還能\n遇見你們。', home = '回家路上小心，\n到家\n跟我說一聲。', off = '別人放假，\n我們\n又碰面了。', hall = '常在走廊\n遇見你，\n你叫什麼？';
 const lines = s.all ? [hall, pen, seat, door] : grad ? (c[19] ? [meal, miss, off, lunch] : eve ? [meal, miss, work, home] : [meal, miss, door, wait, pen]) : c[19] ? [off, lunch, next, seat, pen] : eve ? [c[18] ? name : next, work, home, seat, pen] : c[18] ? [name, next, seat, lunch, pen] : [seat, next, pen, lunch, door];
+this.first = grad;
 const days = Math.max(1, Math.floor((Date.now() - new Date((s.all ? '2026-09-07' : c[17]) + 'T00:00:00+08:00').getTime()) / 864e5) + 1);
 const two = !s.all && this.lets.includes(c[0] + c[1] + c[3]);
 const unit = c[1] === '五專' || c[1] === '二專' ? '科' : '系', tn = c[10], few = c[5] < 200 && !c[18];
@@ -499,7 +532,7 @@ e2V: 'block', e2O: s.open ? 1 : 0, e2T: s.open ? 'opacity 1.1s ease 2s' : 'none'
 musV: 1 && p === 1 ? 'flex' : 'none', musF: () => this.flip(), musT: s.mus ? '音樂：開' : '音樂：關', musX: s.mus ? 'none' : 'block', musY: s.mus ? 'block' : 'none',
 fbL: s.fb ? '信箱已複製' : '寫意見給我們', fbO: () => { const m = 'nutcnexus@ad1.nutc.edu.tw', a = document.createElement('a'); if (navigator.clipboard) navigator.clipboard.writeText(m).then(() => this.setState({ fb: 1 }), () => {}); a.href = 'mailto:' + m + '?subject=' + encodeURIComponent('Campus Rewind 2026 意見'); a.target = '_top'; document.body.appendChild(a); a.click(); a.remove(); },
 crC: 'cr' + (s.cr ? ' in' : ''), crO: () => { this.shown = performance.now(); this.setState({ cr: 1 }); }, crX: () => this.setState({ cr: 0 }),
-hdT: p === 15 ? '示意內容' : '測試版',
+hdT: '測試版',
 yes: true,
 bar: (p / 16 * 100).toFixed(2) + '%',
 ink: p === 16 ? '#0F2A4A' : '#FFFFFF',
