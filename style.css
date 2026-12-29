@@ -1,5 +1,5 @@
-@font-face{font-family:'Noto Serif TC';font-weight:500;src:url(assets/serif-500.woff2?v=a64ac379) format('woff2');font-display:swap}
-@font-face{font-family:'Noto Serif TC';font-weight:700;src:url(assets/serif-700.woff2?v=29ff6bec) format('woff2');font-display:swap}
+@font-face{font-family:'Noto Serif TC';font-weight:500;src:url(assets/serif-500.woff2?v=18fcb9b5) format('woff2');font-display:swap}
+@font-face{font-family:'Noto Serif TC';font-weight:700;src:url(assets/serif-700.woff2?v=36030357) format('woff2');font-display:swap}
 body{margin:0}
 button,select{font:inherit;cursor:pointer}
 option{color:#26123A;font-size:18px}
@@ -115,4 +115,4 @@ button:focus-visible,select:focus-visible{outline:3px solid #FFD9A0;outline-offs
 @keyframes lo2{0%{opacity:0}3%,46%{opacity:1}47.5%,100%{opacity:0}}
 @keyframes lo3{0%{opacity:0}3%,92%{opacity:1}94%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.w{display:none}}
-html,body{height:100%;background:#2B1B4E;overflow:hidden;overscroll-behavior:none}#stage{position:fixed;inset:0;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#stage.boot{opacity:0}.boot *{transition:none!important}#stage.box{background:#000}#stage.box>div{overflow:hidden}.sky{left:var(--x);right:var(--x);top:var(--y);bottom:var(--y)}.cr{box-shadow:0 0 0 1200px #2B1B4E}button{font-family:inherit}
+html,body{height:100%;background:#2B1B4E;overflow:hidden;overscroll-behavior:none}#stage{position:fixed;inset:0;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#stage.boot{opacity:0}.pv{position:absolute;inset:0;z-index:60;box-sizing:border-box;padding:70px 28px 0;background:#2B1B4E;box-shadow:0 0 0 1200px #2B1B4E;color:#FFFFFF;font-weight:700;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}.pv.in{opacity:1;visibility:visible;transition:opacity .3s ease}.boot *{transition:none!important}#stage.box{background:#000}#stage.box>div{overflow:hidden}.sky{left:var(--x);right:var(--x);top:var(--y);bottom:var(--y)}.cr{box-shadow:0 0 0 1200px #2B1B4E}button{font-family:inherit}

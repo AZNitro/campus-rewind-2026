@@ -500,7 +500,7 @@ this.first = grad;
 const days = Math.max(1, Math.floor((Date.now() - new Date((s.all ? '2026-09-07' : c[17]) + 'T00:00:00+08:00').getTime()) / 864e5) + 1);
 const two = !s.all && this.lets.includes(c[0] + c[1] + c[3]);
 const unit = c[1] === '五專' || c[1] === '二專' ? '科' : '系', tn = c[10], few = c[5] < 200 && !c[18];
-lines.push('明年，\n也會有人\n打開那盞燈。', '我愛你'); this.cnt = lines.length; out.byT = (s.keep || 1) > lines.length - 2 ? 'NUTC Nexus 開發團隊' : 'NUTC Nexus（AI）';
+lines.push('明年，\n也會有人\n打開那盞燈。', '我愛你'); this.cnt = lines.length; out.byT = (s.keep || 1) > lines.length - 2 ? '和你一起在中科大的人' : 'NUTC Nexus（AI）';
 for (let i = 1; i <= 7; i++) { const big = lines[i - 1] === '我愛你'; out['z' + i] = big ? '88px' : '41px'; out['h' + i] = big ? '172px' : '1.4'; out['s' + i] = lines[i - 1] || ''; out['o' + i] = (s.keep || 1) === i ? 1 : 0; }
 return Object.assign(out, this.h, {
 evP: s.open ? 'none' : 'auto',
@@ -570,9 +570,28 @@ let typing = false;
 window.addEventListener('resize', () => { if (!typing) fit(); });
 document.addEventListener('focusin', (e) => { typing = e.target.tagName === 'TEXTAREA'; });
 document.addEventListener('focusout', () => { typing = false; setTimeout(fit, 250); });
-document.addEventListener('keydown', (e) => { if (typing) return; const v = I.renderVals(); if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); if (I.state.page > 1) v.next(); } if (e.key === 'ArrowLeft') v.back(); });
+const pv = root.querySelector('.pv');
+root.querySelectorAll('[data-pv]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); pv.classList.add('in'); }));
+root.querySelector('[data-pvx]').addEventListener('click', () => pv.classList.remove('in'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pv.classList.remove('in'); if (typing || pv.classList.contains('in')) return; const v = I.renderVals(); if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); if (I.state.page > 1) v.next(); } if (e.key === 'ArrowLeft') v.back(); });
 fit();
 document.querySelectorAll('.st2 div').forEach((e) => { if (!e.children.length && e.textContent === '短網址放這裡') e.textContent = (location.host + location.pathname).replace(/(index\.html)?$/, '').replace(/\/$/, ''); });
 document.fonts.ready.then(() => { render(); I.componentDidMount(); window.I = I; });
 render();
 stage.offsetWidth; stage.classList.remove('boot'); // all pages are in place: show them, with no fade
+// visit counts, by GoatCounter: totals only, no cookies. What is counted is written on the notice (瀏覽統計說明)
+const told = {}, wait = [];
+const tell = (path, title) => { if (told[path]) return; told[path] = 1; wait.push({ path, title, event: true }); };
+setInterval(() => { const g = window.goatcounter; if (wait.length && g && g.count) g.count(wait.shift()); }, 400);
+{
+const go = I.go.bind(I), share = I.shareCard.bind(I);
+I.go = (n) => {
+const from = I.state.page; go(n);
+const p = I.state.page, c = I.data[I.state.K];
+if (p === from) return;
+if (from === 3 && p === 4) { const t = ['日間部', '進修部'][c[0]] + c[1]; tell('type/' + t, '學制：' + t); if (c[1] !== '博士班') tell('class/' + t + '/' + c[3], '班級：' + c[3] + '（' + t + '）'); }
+if (from === 3 && p === 9) tell('type/all', '學制：直接看全校');
+if (p > 1) tell('page/' + String(p).padStart(2, '0'), '第 ' + p + ' 頁 ' + root.querySelector('[data-page="' + p + '"]').getAttribute('aria-label'));
+};
+I.shareCard = () => { tell('share', '按了分享到 IG 限動'); share(); };
+}
