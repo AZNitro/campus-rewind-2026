@@ -1,5 +1,5 @@
-@font-face{font-family:'Noto Serif TC';font-weight:500;src:url(assets/serif-500.woff2?v=3e72f4e4) format('woff2');font-display:swap}
-@font-face{font-family:'Noto Serif TC';font-weight:700;src:url(assets/serif-700.woff2?v=ce0919cf) format('woff2');font-display:swap}
+@font-face{font-family:'Noto Serif TC';font-weight:500;src:url(assets/serif-500.woff2?v=3da9a479) format('woff2');font-display:swap}
+@font-face{font-family:'Noto Serif TC';font-weight:700;src:url(assets/serif-700.woff2?v=6e99c77b) format('woff2');font-display:swap}
 body{margin:0}
 button,select{font:inherit;cursor:pointer}
 option{color:#26123A;font-size:18px}
@@ -46,7 +46,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #FFD9A0;outline-offs
 @keyframes w{0%{opacity:0;transform:translateX(0)}20%{opacity:.9}80%{opacity:.9}100%{opacity:0;transform:translateX(640px)}}
 @keyframes sun{from{opacity:0;transform:translateY(260px)}to{opacity:.95;transform:none}}
 
-@font-face{font-family:RewindHand;src:url(assets/hand.woff2?v=baccfd5d) format('woff2');font-display:swap}
+@font-face{font-family:RewindHand;src:url(assets/hand.woff2?v=f860bf34) format('woff2');font-display:swap}
 .wm{}.on .wm,.out .wm{animation:wm .65s cubic-bezier(.3,.6,.2,1) both}
 .on .wm.dim,.out .wm.dim{animation:wm .65s cubic-bezier(.3,.6,.2,1) both,dm .8s ease forwards}
 @keyframes wm{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
