@@ -19,7 +19,9 @@ python3 -m http.server 8000
 3. 網址會是 `https://帳號.github.io/repo名稱/`。
 4. 換網址時，`index.html` 裡的 `og:image` 要一起改成新的完整網址，分享時才會出現預覽圖。
 
-自訂網域：先在 Settings → Pages 填 Custom domain，再請學校把網域的 CNAME 指到 `帳號.github.io`。
+正式網址：https://rewind2026.nutc.edu.tw （學校 DNS 用 CNAME 指到 `aznitro.github.io`，不加 repo 名稱）。
+
+`CNAME` 這個檔案不能刪，刪了正式網址就會打不開。
 
 ## 檔案
 
