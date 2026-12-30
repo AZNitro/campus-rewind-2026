@@ -527,7 +527,7 @@ reply: { D: ['', '那你一定看過，\n只坐了幾個人的教室。', '剛�
 dT: soon ? '離畢業典禮，還有' : s.all ? '今天，是這學期的第' : '今天，是你們班的第', nd: soon ? left : days, dS: soon ? '2027 年 6 月 ' + (c[0] ? '12' : '11') + ' 日\n今天是你們班的第 ' + days.toLocaleString('en-US') + ' 天' : s.all ? '從九月七日開學算起' : '從你們班開學那天算起',
 cls: s.all ? '台中科大' : c[4], wxV: s.all ? 'none' : 'flex', wR: max >= 5 ? 'block' : 'none', wC: max > 2 && max < 5 ? 'block' : 'none', wS: max <= 2 ? 'block' : 'none',
 wxT: max <= 2 ? '整週好天氣' : max < 5 ? '這週，多雲' : (c[4].length > 9 ? '週' : '星期') + '一二三四五六日'[best] + '，' + (kd[0] === 'clear' ? '陣雨' : kd[1]),
-evC: 'ev' + (s.open ? ' op' : '') + ' l2', evT: s.open ? '點一下，繼續' : '點一下，拆開它', lz: '25px', lm: '6px', ls: '20px', noteT: two ? '你不需要很厲害\n才能開始，\n但你需要開始\n才能很厲害。' : '謝謝你看到這裡，\n明年我們也一樣\n一起努力！！', noteS: two ? '陳宇威 老師' : 'NUTC Nexus 開發團隊',
+evC: 'ev' + (s.open ? ' op' : '') + ' l2', evT: s.open ? '點一下，繼續' : '點一下，拆開它', lz: '23px', lm: '3px', ls: '20px', noteT: two ? '你不需要很厲害\n才能開始，\n但你需要開始\n才能很厲害。' : '謝謝你看到這裡，\n明年我們也一樣\n一起努力！！', noteS: two ? '陳宇威 老師' : 'NUTC Nexus 開發團隊',
 e2V: 'block', e2O: s.open ? 1 : 0, e2T: s.open ? 'opacity 1.1s ease 2s' : 'none',
 musV: 1 && p === 1 ? 'flex' : 'none', musF: () => this.flip(), musT: s.mus ? '音樂：開' : '音樂：關', musX: s.mus ? 'none' : 'block', musY: s.mus ? 'block' : 'none',
 fbL: s.fb ? '信箱已複製' : '寫意見給我們', fbO: () => { const m = 'nutcnexus@ad1.nutc.edu.tw', a = document.createElement('a'); if (navigator.clipboard) navigator.clipboard.writeText(m).then(() => this.setState({ fb: 1 }), () => {}); a.href = 'mailto:' + m + '?subject=' + encodeURIComponent('Campus Rewind 2026 意見'); a.target = '_top'; document.body.appendChild(a); a.click(); a.remove(); },

@@ -1,5 +1,5 @@
-@font-face{font-family:'Noto Serif TC';font-weight:500;src:url(assets/serif-500.woff2?v=18fcb9b5) format('woff2');font-display:swap}
-@font-face{font-family:'Noto Serif TC';font-weight:700;src:url(assets/serif-700.woff2?v=36030357) format('woff2');font-display:swap}
+@font-face{font-family:'Noto Serif TC';font-weight:500;src:url(assets/serif-500.woff2?v=9765ef8b) format('woff2');font-display:swap}
+@font-face{font-family:'Noto Serif TC';font-weight:700;src:url(assets/serif-700.woff2?v=07974db2) format('woff2');font-display:swap}
 body{margin:0}
 button,select{font:inherit;cursor:pointer}
 option{color:#26123A;font-size:18px}
@@ -46,7 +46,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #FFD9A0;outline-offs
 @keyframes w{0%{opacity:0;transform:translateX(0)}20%{opacity:.9}80%{opacity:.9}100%{opacity:0;transform:translateX(640px)}}
 @keyframes sun{from{opacity:0;transform:translateY(260px)}to{opacity:.95;transform:none}}
 
-@font-face{font-family:RewindHand;src:url(assets/hand.woff2?v=adcc1d25) format('woff2');font-display:swap}
+@font-face{font-family:RewindHand;src:url(assets/hand.woff2?v=d4cdfd04) format('woff2');font-display:swap}
 .wm{}.on .wm,.out .wm{animation:wm .65s cubic-bezier(.3,.6,.2,1) both}
 .on .wm.dim,.out .wm.dim{animation:wm .65s cubic-bezier(.3,.6,.2,1) both,dm .8s ease forwards}
 @keyframes wm{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:none}}
@@ -79,7 +79,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #FFD9A0;outline-offs
 @keyframes tw3{from{opacity:1}to{opacity:.35}}
 .ft{position:absolute;inset:0}.on .ft{animation:ft 3.2s ease-in-out infinite alternate}
 @keyframes ft{from{transform:translateY(-4px) rotate(-.5deg)}to{transform:translateY(5px) rotate(.5deg)}}
-.ev{position:absolute;inset:0;transition:transform 1s cubic-bezier(.3,.7,.2,1) .45s}.ev.op{transform:translateY(150px)}
+.ev{position:absolute;inset:0;transition:transform 1s cubic-bezier(.3,.7,.2,1) .45s}.ev.op{transform:translateY(158px)}
 .pp{transform:translateY(285px);transition:transform 1.25s cubic-bezier(.25,.7,.2,1) .6s}.op .pp{transform:translateY(-64px)}.l2 .pp{height:530px!important;transform:translateY(335px)}.op.l2 .pp{transform:translateY(-62px)}
 .fp{z-index:4;transform-origin:50% 0;transform:perspective(900px) rotateX(0deg);transition:transform .6s ease-in-out .1s,z-index 0s linear .4s}.op .fp{z-index:1;transform:perspective(900px) rotateX(180deg)}
 .sl{transition:opacity .25s ease}.op .sl{opacity:0}
