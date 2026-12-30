@@ -1,5 +1,5 @@
-@font-face{font-family:'Noto Serif TC';font-weight:500;src:url(assets/serif-500.woff2?v=9765ef8b) format('woff2');font-display:swap}
-@font-face{font-family:'Noto Serif TC';font-weight:700;src:url(assets/serif-700.woff2?v=07974db2) format('woff2');font-display:swap}
+@font-face{font-family:'Noto Serif TC';font-weight:500;src:url(assets/serif-500.woff2?v=b50f1e12) format('woff2');font-display:swap}
+@font-face{font-family:'Noto Serif TC';font-weight:700;src:url(assets/serif-700.woff2?v=bad0068b) format('woff2');font-display:swap}
 body{margin:0}
 button,select{font:inherit;cursor:pointer}
 option{color:#26123A;font-size:18px}
