@@ -10,7 +10,7 @@ this.data = [[0,"四技","人工智慧應用工程學士學位學程","AI一1","
 this.state.K = Math.max(0, this.data.findIndex((c) => c[0] === 0 && c[3] === '資工四1'));
 this.stamps = [0, 0, 7.5, 14, 18, 22, 26, 30, 34, 38, 47, 51, 58, 65, 72, 76, 79.5];
 this.h = {
-start: () => this.go(2), next: () => { if (this.reveal()) return; const p = this.state.page; if (p === 15 && !this.state.open) { this.openL(); return; } if ([3, 10, 16].includes(p)) return; this.go(p + 1); }, openL: () => this.openL(), swap: () => this.setState({ shared: false, keep: (this.state.keep || 1) % (this.cnt || 5) + 1 }), own: () => this.mine(), oldNext: () => this.state.page === 1 ? this.skip() : this.go(this.state.page + 1), back: () => this.state.page === 1 ? this.skip() : this.go(this.state.page - 1),
+start: () => this.go(2), next: () => { if (this.state.ny) { this.nyTap(); return; } if (this.reveal()) return; const p = this.state.page; if (p === 15 && !this.state.open) { this.openL(); return; } if (p === 15 && this.isNY()) { this.nyStart(); return; } if ([3, 10, 16].includes(p)) return; this.go(p + 1); }, openL: () => this.openL(), swap: () => this.setState({ shared: false, keep: (this.state.keep || 1) % (this.cnt || 5) + 1 }), own: () => this.mine(), oldNext: () => this.state.page === 1 ? this.skip() : this.go(this.state.page + 1), back: () => this.state.ny ? this.nyBack() : this.state.page === 1 ? this.skip() : this.go(this.state.page - 1),
 school: () => { if (performance.now() - (this.at || 0) < 600) return; this.seen = {}; this.setState({ all: true, up: 0, keep: 0, open: 0 }); this.go(9); }, replay: () => { if (performance.now() - (this.shown || 0) < 1200) return; this.fresh = 1; this.seen = {}; this.setState({ guess: 0, shared: false, up: 0, keep: 0, open: 0 }); this.go(1); },
 g1: () => this.answer(1), g2: () => this.answer(2), g3: () => this.answer(3),
 pickN: (e) => this.choose(0, e.target.value), pickS: (e) => this.choose(1, e.target.value), pickD: (e) => this.choose(2, e.target.value), pickK: (e) => this.choose(3, e.target.value),
@@ -346,6 +346,200 @@ if (on) { const p = o.a.play(); if (p) p.catch(() => {}); } else o.w = setTimeou
 });
 }
 flip() { const mus = this.state.mus ? 0 : 1; try { localStorage.setItem('rewind-music', mus ? 'on' : 'off'); } catch (e) {} this.shown = performance.now(); this.setState({ mus }); this.music(); }
+// New Year's fireworks behind the letter: only in January 2027, Taiwan time
+isNY() { const t = new Date(Date.now() + 288e5); return t.getUTCFullYear() === 2027 && t.getUTCMonth() === 0; }
+nyStart() {
+this.nyQ = 0; this.shown = performance.now(); clearTimeout(this.nyW);
+this.setState({ ny: 1 });
+this.fire(true);
+const dv = this.vid('day');
+if (dv) this.nyW = setTimeout(() => { if (this.state.ny) dv.pause(); }, 1300);
+}
+nyTap() {
+const now = performance.now();
+if (now - this.shown < 300) return;
+if (!this.nyQ && now - this.nyAt < 5100 && !this.calm()) { this.nyQ = 1; this.shown = now; this.skip(); return; }
+this.go(16);
+}
+nyBack() {
+if (performance.now() - this.shown < 300) return;
+this.shown = performance.now(); this.setState({ ny: 0 });
+const dv = this.vid('day'); if (dv && !this.calm()) this.play(dv);
+clearTimeout(this.nyW); this.nyW = setTimeout(() => this.fire(false), 700);
+}
+nyOff() { clearTimeout(this.nyW); this.nyW = setTimeout(() => { this.setState({ ny: 0 }); this.fire(false); }, 450); }
+fire(on) {
+cancelAnimationFrame(this.fr);
+const cv = this.root && this.root.querySelector('[data-fw]');
+if (!cv || !on) return;
+const g = cv.getContext('2d'), calm = this.calm(), box = cv.parentNode, W = box.offsetWidth, H = box.offsetHeight, ox = -box.offsetLeft, oy = -box.offsetTop;
+const S = Math.min(2.6, cv.getBoundingClientRect().width / W * Math.min(2, window.devicePixelRatio || 1));
+cv.width = Math.round(W * S); cv.height = Math.round(H * S);
+const pad = (w, h) => { const c = document.createElement('canvas'); c.width = Math.ceil(w * S); c.height = Math.ceil(h * S); const x = c.getContext('2d', { willReadFrequently: true }); x.scale(S, S); return [c, x]; };
+const seed = (n) => { let s = (n * 7919 + 13) % 2147483647; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; };
+const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (v) => v < 0.5 ? 4 * v ** 3 : 1 - (2 - 2 * v) ** 3 / 2;
+// a soft dot for each colour
+const dots = {}, dot = (col) => {
+if (dots[col]) return dots[col];
+const c = document.createElement('canvas'); c.width = c.height = 32;
+const x = c.getContext('2d'), r = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+r.addColorStop(0, '#FFFFFF'); r.addColorStop(0.16, '#FFFFFF'); r.addColorStop(0.3, col + 'CC'); r.addColorStop(0.55, col + '38'); r.addColorStop(1, col + '00'); x.fillStyle = r; x.fillRect(0, 0, 32, 32);
+return dots[col] = c;
+};
+// the words, in the hand of the letter
+const word = (t, fs, cy, w) => {
+const h = fs * 1.7, [c, x] = pad(390, h);
+x.font = '400 ' + fs + 'px RewindHand, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = w; x.fillStyle = x.strokeStyle = '#FFF6E0';
+// the font's own 7 reads like a question mark, so that one is drawn here
+const seven = t === '2027', at = 195 - x.measureText(t).width / 2, x7 = at + x.measureText('202').width;
+const ink7 = () => { x.lineCap = 'round'; x.lineWidth = fs * 0.056; x.beginPath(); x.moveTo(x7 + fs * 0.035, h / 2 - fs * 0.2); x.quadraticCurveTo(x7 + fs * 0.17, h / 2 - fs * 0.205, x7 + fs * 0.325, h / 2 - fs * 0.225); x.quadraticCurveTo(x7 + fs * 0.2, h / 2 - fs * 0.02, x7 + fs * 0.15, h / 2 + fs * 0.215); x.stroke(); x.lineWidth = w; };
+const pen = () => { if (seven) { x.textAlign = 'left'; x.fillText('202', at, h / 2); x.strokeText('202', at, h / 2); ink7(); } else { x.fillText(t, 195, h / 2); x.strokeText(t, 195, h / 2); } };
+x.shadowColor = 'rgba(255,196,96,.75)'; x.shadowBlur = 16 * S; pen(); x.shadowBlur = 0; pen();
+return { c, x, h, y: cy - h / 2 };
+};
+const year = word('2027', 172, 436, 2.4), wish = word('新年快樂', 70, 566, 1.5), ink = [];
+{ const px = year.x.getImageData(0, 0, year.c.width, year.c.height).data, st = Math.max(2, Math.round(2 * S)); for (let y = 0; y < year.c.height; y += st) for (let x = 0; x < year.c.width; x += st) { const i = (y * year.c.width + x) * 4; if (px[i + 3] > 235 && px[i + 2] > 200) ink.push([x / S, y / S + year.y]); } }
+// small stars, and a school building at night
+const R = seed(5), sky = [], wins = [];
+for (let i = 0; i < 70; i++) sky.push([R() * W, R() * H * 0.72, 0.5 + R() * 0.9, 0.6 + R() * 1.6, R() * 6.3]);
+const ground = H, base = 806 + oy, [land, lx] = pad(W, H), roofs = [[-0.02, 0.3, 74, 5], [0.27, 0.5, 116, 0], [0.74, 0.3, 90, 4]];
+lx.fillStyle = '#150C2B';
+roofs.forEach(([a, w, h, k]) => {
+const x = a * W, bw = w * W, top = base - 34 - h; lx.fillRect(x, top, bw, ground - top); lx.fillRect(x - 3, top - 3, bw + 6, 4);
+if (k) lx.fillRect(x + bw * 0.62, top - 13, 24, 13); else { lx.fillRect(x + bw * 0.5 - 22, top - 20, 44, 20); lx.fillRect(x + bw * 0.5 - 0.8, top - 46, 1.6, 28); }
+const n = Math.floor((bw - 14) / 15), m = Math.floor((h - 10) / 20), gapx = (bw - n * 15 + 5) / 2;
+for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) wins.push([x + gapx + i * 15, top + 11 + j * 20, R()]);
+});
+lx.fillRect(0, base - 40, W, ground);
+lx.fillStyle = '#251845'; wins.forEach((w) => lx.fillRect(w[0], w[1], 10, 11));
+wins.sort((a, b) => a[2] - b[2]);
+// shells: each one is worked out from its number, so any moment can be drawn
+const GOLD = '#FFC45E', PAL = [['#FF8FA3', '#FFD9A0'], ['#8FD3FF', '#FFFFFF'], ['#C9A2FF', '#FF9EC4'], ['#FFD36B', '#FF8B5E'], ['#9CF0D0', '#FFE9A8'], ['#FF7E7E', '#FFD36B']];
+const beat = [0, 1.5, 1.7, 1.9, 2.1, 3.7, 7.6, 10.5, 11.3, 12.4, 12.7, 14.4, 14.65, 14.9], LOOP = 17.3, SET = 14, kinds = ['peony', 'N', 'U', 'T', 'C', 'fan', 'fan', 'peony', 'willow', 'ring', 'chrys', 'chrys', 'willow', 'chrys'];
+// four of them open as the letters N U T C: wide strokes filled with lights in rows, the way drones stand in the sky
+const arc = (cx, cy, rx, ry, a, b) => Array.from({ length: 25 }, (_, i) => { const t = (a + (b - a) * i / 24) * Math.PI / 180; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)]; });
+const LET = { N: [[[-0.29, 0.5], [-0.29, -0.5], [0.29, 0.5], [0.29, -0.5]]], U: [[[-0.29, -0.5], ...arc(0, 0.21, 0.29, 0.29, 180, 0), [0.29, -0.5]]], T: [[[-0.3, -0.5], [0.3, -0.5]], [[0, -0.5], [0, 0.5]]], C: [arc(0.03, 0, 0.33, 0.5, -52, -308)] };
+const MAC = ['#FF9DBB', '#8EE6C4', '#B9A2FF', '#FFD98A'], TALL = 94, HALF = 8.4, GAP = 6.5;
+const lamps = (ch) => { const out = [], n = 10; for (let a = -n; a <= n; a++) for (let b = -n; b <= n; b++) { const x = (a + 0.5 * (ch !== 'T')) * GAP, y = b * GAP, d = Math.min(...LET[ch].flatMap((l) => l.slice(1).map((q, i) => { const p = l[i], ax = p[0] * TALL, ay = p[1] * TALL, ux = q[0] * TALL - ax, uy = q[1] * TALL - ay, v = clamp(((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy)); return Math.hypot(x - ax - ux * v, y - ay - uy * v); }))); if (d <= HALF) out.push([x, y]); } return out; };
+const four = ['N', 'U', 'T', 'C'].map(lamps), sum = four.reduce((a, l) => a + l.length, 0);
+// then the same lights fly on and become a classroom lamp: [x, y, colour, when it comes on]
+const bulb = [], K = 1.42, LX = 195, LY = 96, at2 = (x, y) => [LX + (x - 60) * K, LY + (y - 26) * K];
+{
+const wide = (y) => { const u = clamp((y - 59) / 51); return 10 + 39 * Math.sqrt(u) * (0.72 + 0.28 * u); }, st = 6.6 / K;
+for (let y = 26; y < 46; y += st) bulb.push([...at2(60, y), '#FFFFFF', 0]);
+for (let y = 48; y < 59; y += st) for (let x = -1.5; x <= 1.5; x++) bulb.push([...at2(60 + x * st, y), '#FFFFFF', 0]);
+for (let y = 62; y < 111; y += st) { const w = wide(y), n = Math.round(w * 2 / st); for (let i = 0; i <= n; i++) bulb.push([...at2(60 - w + i * 2 * w / n, y), i === 0 || i === n || y > 106 ? '#FFFFFF' : y < 78 ? '#B9A2FF' : y < 93 ? '#D9A0E6' : '#FF9DBB', 0]); }
+for (let y = 115; y < 129; y += st) { const w = Math.sqrt(Math.max(0, 17 * 17 - (y - 111) ** 2)), n = Math.max(1, Math.round(w * 2 / st)); for (let i = 0; i <= n; i++) bulb.push([...at2(60 - w + i * 2 * w / n, y), '#FFD36B', 0.01]); }
+const rest = Math.max(0, sum - bulb.length), rays = 11;
+for (let i = 0; i < rest; i++) { const k = i % rays - 5, d = Math.floor(i / rays), a = k * 0.17, q = 30 + d * 7.4 + (k % 2 ? 3.7 : 0); bulb.push([LX + k * 8.5 + Math.sin(a) * q, LY + (113 - 26) * K + Math.cos(a) * q, '#FFD98A', 0.12 + d * 0.05]); }
+}
+{ // who goes where: from left to right, so that they hardly cross
+const from = four.flatMap((l, k) => l.map((q) => [62 + k * 89 + q[0], q])), to = bulb.slice(0, sum).sort((a, b) => a[0] - b[0]);
+from.sort((a, b) => a[0] - b[0]).forEach((f, i) => { f[1][2] = to[i] || [f[0], 224, '#FFFFFF', 0]; });
+}
+const made = {}, shell = (i) => {
+if (made[i]) return made[i];
+const r = seed(i + 3), first = i === 0, b = (i - 1) % SET, set = Math.floor((i - 1) / SET), kind = first ? 'first' : kinds[b], trio = b > 10, fan = kind === 'fan', let4 = !first && !!LET[kind];
+const x = first ? 195 : let4 ? 62 + (b - 1) * 89 : fan ? 195 : trio ? [76, 314, 195][b - 11] + (r() - 0.5) * 20 : (i % 2 ? 62 + r() * 110 : 218 + r() * 110), y = first ? 226 : let4 ? 224 : fan ? 706 : trio ? [214, 190, 138][b - 11] : 118 + r() * 150;
+const o = { x, y, kind, at: first ? 0.35 : 2.7 + set * LOOP + beat[b], rise: fan ? 0.001 : first || let4 ? 1 : 0.95 + r() * 0.2, from: x + (r() - 0.5) * (let4 ? 16 : 70), col: first || kind === 'willow' ? [GOLD, '#FFE6B0'] : let4 ? [MAC[(b - 1 + set) % 4], '#FFFFFF'] : fan ? [GOLD, MAC[(set + b) % 4]] : PAL[(i * 5 + set) % 6], p: [] };
+const N = first ? 300 : kind === 'ring' ? 74 : kind === 'willow' ? 90 : 104, size = first ? 150 : (kind === 'willow' ? 118 : 96) + r() * 34;
+o.k = kind === 'willow' ? 1.7 : 2.3; o.g = kind === 'willow' ? 62 : 34; o.life = kind === 'willow' ? 3.1 : kind === 'chrys' ? 2.3 : 1.9; o.tail = kind === 'willow' ? 0.62 : kind === 'chrys' ? 0.34 : 0.17; o.size = size;
+if (let4) { o.word = 1; o.life = 9.6; o.off = 6.9 - (b - 1) * 0.2; o.size = 84; o.p = four[b - 1].map((q) => [q[0], q[1], r() * 6.3, r(), r(), q[2][0] - x, q[2][1] - y, q[2][2], q[2][3]]); o.free = Array.from({ length: 26 }, () => { const a = r() * 6.3, m = 46 + r() * 40; return [Math.cos(a) * m * 2.3, Math.sin(a) * m * 2.3]; }); return made[i] = o; }
+if (fan) { // low, from the roof of the school, spread like a hand fan
+o.k = 1.7; o.g = 190; o.life = 2; o.tail = 0.4; const side = b === 6;
+for (let j = 0; j < (side ? 12 : 9); j++) { const a = side ? (j < 6 ? -0.62 + j * 0.13 : 0.62 - (j - 6) * 0.13) : (j - 4) * 0.2, v = 590 - Math.abs(a) * 170; o.p.push([Math.sin(a) * v, -Math.cos(a) * v, side ? 1 : 0, r() * 6.3, 0.9 + r() * 0.1, side ? (j < 6 ? 108 : -108) : 0]); }
+return made[i] = o;
+}
+const tilt = r() * 3.14, flat = 0.28 + r() * 0.3;
+for (let j = 0; j < N; j++) {
+let vx, vy; const ring = kind === 'ring' && j < 44;
+if (ring) { const a = j / 44 * 6.2832, c = Math.cos(a), s = Math.sin(a) * flat; vx = (c * Math.cos(tilt) - s * Math.sin(tilt)) * 1.12; vy = (c * Math.sin(tilt) + s * Math.cos(tilt)) * 1.12; }
+else { const z = 1 - 2 * (j + 0.5) / N, q = Math.sqrt(1 - z * z), a = j * 2.39996 + r() * 0.3, m = (kind === 'ring' ? 0.5 : 1) * (0.86 + r() * 0.2); vx = Math.cos(a) * q * m; vy = z * m; }
+o.p.push([vx * size * o.k, vy * size * o.k, ring ? 0 : kind === 'peony' ? (Math.hypot(vx, vy) > 0.62 ? 0 : 1) : j % 2, r() * 6.3, 0.75 + r() * 0.25, r()]);
+}
+return made[i] = o;
+};
+const place = (o, p, t) => { const e = (1 - Math.exp(-o.k * t)) / o.k; return [o.x + (o.kind === 'fan' ? p[5] : 0) + p[0] * e, o.y + p[1] * e + o.g * (t - e) / o.k]; };
+let slow = 0, prev = 0, lampOn = 0;
+const put = (x, y, r, a, col) => { if (a <= 0.01) return; g.globalAlpha = a; g.drawImage(dot(col), x - r, y - r, r * 2, r * 2); };
+const burst = (o, t, first) => {
+const lit = o.kind === 'fan' ? 0 : clamp(1 - t / 0.75) ** 2;
+if (lit > 0) { put(o.x, o.y, o.size * 2.3, lit * 0.42, o.col[0]); put(o.x, o.y, 34 * (1 - t), lit, '#FFFFFF'); }
+const fade = first ? 1 : clamp((o.life - t) / (o.life * 0.55)), step = slow > 1 ? 2 : 1; if (fade <= 0) return;
+const segs = 4, tail = Math.min(o.tail, t);
+for (let c = 0; c < 2; c++) for (let s = 0; s < segs; s++) {
+g.beginPath();
+for (let j = 0; j < o.p.length; j += step) { const p = o.p[j]; if (p[2] !== c || t > o.life * p[4]) continue; const a = place(o, p, t - tail * s / segs), b = place(o, p, t - tail * (s + 1) / segs); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); }
+g.globalAlpha = fade * (1 - s / segs) ** 1.4 * 0.85; g.strokeStyle = o.col[c]; g.lineWidth = 1.9 * (1 - s / segs * 0.6); g.stroke();
+}
+for (let j = 0; j < o.p.length; j += step) {
+const p = o.p[j]; if (t > o.life * p[4]) continue;
+const q = place(o, p, t), late = clamp((t - o.life * 0.45) / (o.life * 0.3)), tw = o.kind === 'chrys' || o.kind === 'willow' ? 1 - late * (0.5 + 0.5 * Math.sin(t * 34 + p[3] * 9)) : 1;
+put(q[0], q[1], (o.kind === 'willow' ? 3.6 : 5) * (0.7 + 0.3 * fade) * (late && o.kind === 'chrys' ? 1.25 : 1), fade * tw, late > 0.4 && o.kind === 'chrys' ? '#FFF3D0' : o.col[p[2]]);
+}
+};
+// a letter: opens like a firework, stands still while a light runs through the word, then pours down as gold rain
+const letter = (o, t) => {
+const lit = clamp(1 - t / 0.8) ** 2, out = 1 - Math.exp(-4.2 * t), off = t - o.off;
+if (lit > 0) { put(o.x, o.y, 200, lit * 0.4, o.col[0]); put(o.x, o.y, 32 * (1 - t), lit, '#FFFFFF'); }
+if (t < 1.1) { const e = (1 - Math.exp(-2.3 * t)) / 2.3, a = clamp((1.1 - t) / 0.7); o.free.forEach((q) => put(o.x + q[0] * e, o.y + q[1] * e + 14 * t * t, 4.5, a, '#FFFFFF')); }
+if (t < 0.7) { g.beginPath(); o.p.forEach((p) => { const b = 1 - Math.exp(-4.2 * Math.max(0, t - 0.09)); g.moveTo(o.x + p[0] * out, o.y + p[1] * out); g.lineTo(o.x + p[0] * b, o.y + p[1] * b); }); g.globalAlpha = (1 - t / 0.7) * 0.7; g.strokeStyle = o.col[0]; g.lineWidth = 1.6; g.stroke(); }
+if (off > 0) { // the rain's tails
+for (let s = 0; s < 3; s++) { g.beginPath(); o.p.forEach((p) => { const f = (d) => { const v = Math.max(0, off - p[3] * 0.5 - d); return [p[5] + (p[4] - 0.5) * 16 * v, p[6] + 185 * (v - (1 - Math.exp(-1.5 * v)) / 1.5)]; }, a = f(s * 0.12), b = f((s + 1) * 0.12); g.moveTo(o.x + a[0], o.y + a[1]); g.lineTo(o.x + b[0], o.y + b[1]); }); g.globalAlpha = clamp((1.85 - off) / 1.1) * (0.7 - s * 0.22); g.strokeStyle = GOLD; g.lineWidth = 1.5 - s * 0.35; g.stroke(); }
+}
+const wt = t + (o.x - 62) / 89 * 0.2, run = (wt - 1.25) * 250 - 70; // the same moment for all four letters
+if (o.kind === 'N') { lampOn = clamp((wt - 5.1) / 0.9) * clamp((8.6 - wt) / 1.4); if (lampOn) put(LX, LY + 140, 210, lampOn * 0.3, '#FFC45E'); }
+o.p.forEach((p) => {
+const v = off - p[3] * 0.5;
+if (v > 0) { const a = clamp((1.35 - v) / 0.95) * (0.65 + 0.35 * Math.sin(t * 30 + p[2] * 9)); put(o.x + p[5] + (p[4] - 0.5) * 16 * v, o.y + p[6] + 185 * (v - (1 - Math.exp(-1.5 * v)) / 1.5), 4.2, a, v < 0.16 ? '#FFFFFF' : GOLD); return; }
+const u = clamp((wt - 3.3 - p[3] * 0.45) / 1.25), e = ease(u), bow = Math.sin(u * Math.PI) * (p[4] - 0.5) * 46;
+const x = o.x + p[0] * out * (1 - e) + p[5] * e + bow, y = o.y + p[1] * out * (1 - e) + p[6] * e - Math.abs(bow) * 0.5 + (u === 1 ? Math.sin(t * 1.6) * 1.2 : 0), near = u ? 0 : clamp(1 - Math.abs(o.x + p[0] + p[1] * 0.35 - run) / 34), pop = t < 0.5 ? 1.25 : 1;
+const on = p[8] ? clamp((wt - 5.1 - p[8]) / 0.16) : 1, bright = u > 0.6 ? 0.16 + 0.84 * on : 1, flash = p[8] && on ? clamp(1 - (wt - 5.1 - p[8]) / 0.5) : 0;
+put(x, y, (5.7 + near * 2 + flash * 3) * pop, (0.9 + 0.1 * Math.sin(t * 5 + p[2])) * bright, u > 0.5 ? p[7] : o.col[0]); if (near > 0.05) put(x, y, 5.6, near, '#FFFFFF');
+});
+};
+const draw = (now) => {
+if (!calm) this.fr = requestAnimationFrame(draw);
+if (prev && now - prev > 27) slow = Math.min(3, slow + 0.04); else slow = Math.max(0, slow - 0.01);
+prev = now;
+if (this.nyQ === 1) { this.nyQ = 2; this.nyAt -= Math.max(0, 5650 - (now - this.nyAt)); }
+const t = calm ? 7.4 : (now - this.nyAt) / 1000 - 0.55;
+g.setTransform(S, 0, 0, S, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
+g.fillStyle = '#FFFFFF'; sky.forEach((s) => { g.globalAlpha = 0.25 + 0.4 * (0.5 + 0.5 * Math.sin(t * s[3] + s[4])); g.beginPath(); g.arc(s[0], s[1], s[2], 0, 7); g.fill(); });
+g.globalAlpha = 1; g.globalCompositeOperation = 'lighter'; g.translate(ox, oy); g.lineCap = 'round';
+let done = 0; const live = []; lampOn = 0;
+const low = Math.max(0, Math.floor((t - 2.7 - 5) / LOOP) * SET);
+for (let i = low ? low : 0; i < low + 26; i++) { const o = shell(i); if (o.at > t) break; if (o.at + o.rise <= t) done = i + 1; if (t < o.at + o.rise + o.life + 0.2 || i === 0) live.push([i, o]); }
+Object.keys(made).forEach((k) => { if (k > 0 && k < low) delete made[k]; });
+live.forEach(([i, o]) => {
+const u = (t - o.at) / o.rise;
+if (u < 1) { // the shell on its way up
+const pos = (v) => { const e = 1 - (1 - v) ** 2.2; return [o.from + (o.x - o.from) * e + Math.sin(v * 16) * 1.3, 704 + (o.y - 704) * e]; };
+for (let s = 0; s < 9; s++) { const a = pos(Math.max(0, u - s * 0.022)), b = pos(Math.max(0, u - (s + 1) * 0.022)); g.globalAlpha = (1 - s / 9) ** 1.5 * 0.8 * (1 - u * 0.5); g.strokeStyle = GOLD; g.lineWidth = 2.4 * (1 - s / 11); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+const h = pos(u); put(h[0], h[1], 6.5, 1 - u * 0.35, GOLD); return;
+}
+const b = t - o.at - o.rise;
+if (o.word) { letter(o, b); return; }
+if (i) { burst(o, b); return; }
+// the first one opens, then its sparks gather into the year
+if (b < 1) burst(o, b, 1);
+else if (b < 3.1) { const out = 1 - clamp((b - 2.55) / 0.5); o.p.forEach((p, j) => { const q = ink[Math.floor((j + p[5]) * ink.length / o.p.length) % ink.length]; if (!q) return; const v = clamp((b - 1 - p[5] * 0.45) / 0.95), e = ease(v), a = place(o, p, Math.min(b, 1 + p[5] * 0.45)), w = Math.sin(v * Math.PI) * (p[4] - 0.87) * 260; put(a[0] + (q[0] - a[0]) * e + w, a[1] + (q[1] - a[1]) * e, 5 - 1.6 * e, out, o.col[p[2]]); }); }
+});
+g.setTransform(S, 0, 0, S, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.drawImage(land, 0, 0, W, H);
+// every firework lights one more room
+g.fillStyle = '#FFD98A'; const lights = Math.min(Math.floor(wins.length * 0.72), 9 + done);
+for (let i = 0; i < lights; i++) { const o = i < 9 ? null : made[i - 8]; g.globalAlpha = 0.92 * (o ? clamp((t - o.at - o.rise) / 0.6) : 1); g.fillRect(wins[i][0], wins[i][1], 10, 11); }
+if (lampOn) for (let i = lights; i < wins.length * 0.94; i++) { g.globalAlpha = 0.88 * clamp(lampOn * 2.2 - wins[i][2] * 1.2); g.fillRect(wins[i][0], wins[i][1], 10, 11); }
+g.translate(ox, oy); g.globalAlpha = clamp((t - 3.65) / 0.6); if (t > 3.6) g.drawImage(year.c, 0, year.y, 390, year.h);
+if (t > 3.9) for (let k = 0; k < 4; k++) { // the wish is written one word after another
+const a = clamp((t - 4 - k * 0.24) / 0.4); if (!a) continue; const x0 = 195 - 140 + k * 70 - (k ? 0 : 55), w = 70 + (k === 0 || k === 3 ? 55 : 0), e = 1 - (1 - a) ** 3;
+g.globalAlpha = a; g.drawImage(wish.c, x0 * S, 0, w * S, wish.c.height, x0, wish.y + (1 - e) * 12, w, wish.h);
+}
+if (t > 4.4 && ink.length) { g.globalCompositeOperation = 'lighter'; for (let k = 0; k < 7; k++) { const n = Math.floor(t / 1.1 + k / 7), u = (t / 1.1 + k / 7) % 1, q = ink[(n * 197 + k * 619) % ink.length]; put(q[0], q[1], 9 * Math.sin(u * Math.PI), Math.sin(u * Math.PI) * 0.9, '#FFE6B0'); } }
+};
+this.nyAt = performance.now();
+draw(this.nyAt);
+}
 touch() { return matchMedia('(pointer: coarse)').matches; }
 canSend() { try { return this.touch() && !!navigator.canShare && navigator.canShare({ files: [this.file] }); } catch (e) { return false; } }
 shareCard() {
@@ -368,6 +562,7 @@ const from = this.state.page, c = this.data[this.state.K];
 if (this.state.all && n > 3 && n < 9) n = n > from ? 9 : 3;
 if (n === 6 && !c[8]) n = from < 6 ? 7 : 5;
 if (n === from) return;
+if (this.state.ny) this.nyOff();
 this.dim(n === 8 ? this.state.up : 0);
 clearTimeout(this.wait);
 const still = (n < from && !this.fresh) || !!(this.seen && this.seen[n]);
@@ -534,7 +729,7 @@ e2V: 'block', e2O: s.open ? 1 : 0, e2T: s.open ? 'opacity 1.1s ease 2s' : 'none'
 musV: 1 && p === 1 ? 'flex' : 'none', musF: () => this.flip(), musT: s.mus ? '音樂：開' : '音樂：關', musX: s.mus ? 'none' : 'block', musY: s.mus ? 'block' : 'none',
 fbL: s.fb ? '信箱已複製' : '寫意見給我們', fbO: () => { const m = 'nutcnexus@ad1.nutc.edu.tw', a = document.createElement('a'); if (navigator.clipboard) navigator.clipboard.writeText(m).then(() => this.setState({ fb: 1 }), () => {}); a.href = 'mailto:' + m + '?subject=' + encodeURIComponent('Campus Rewind 2026 意見'); a.target = '_top'; document.body.appendChild(a); a.click(); a.remove(); },
 crC: 'cr' + (s.cr ? ' in' : ''), crO: () => { this.shown = performance.now(); this.setState({ cr: 1 }); }, crX: () => this.setState({ cr: 0 }),
-hdT: '',
+hdT: '', nyO: s.ny ? 1 : 0, nyV: s.ny ? 'visible' : 'hidden', nyF: s.ny ? 'opacity 1.1s ease' : 'opacity .6s ease, visibility 0s linear .6s', nyG: s.ny ? 'opacity .7s ease 5.4s' : 'none',
 yes: true,
 bar: (p / 16 * 100).toFixed(2) + '%',
 ink: p === 16 ? '#0F2A4A' : '#FFFFFF',
